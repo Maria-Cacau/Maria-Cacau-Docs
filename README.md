@@ -1,12 +1,35 @@
 # Maria Cacau — Docs
 
-Fonte única dos padrões de código, decisões e fluxo de trabalho dos repositórios da Maria Cacau. Os outros repositórios e as skills do
+Fonte única de arquitetura, padrões de código, decisões e fluxo de trabalho dos repositórios da Maria Cacau, e da documentação dos módulos do app. Os outros repositórios e as skills do
 [`Maria-Cacau-AI`](https://github.com/Maria-Cacau/Maria-Cacau-AI) apontam para cá.
 
 ## Índice
 
-Comece por [Código](#código) para a escrita. Decisão fechada não se reabre sem motivo claro —
+Comece por [Arquitetura](#arquitetura) para a estrutura do sistema e por [Código](#código) para a escrita. Decisão fechada não se reabre sem motivo claro —
 mudança é uma decisão nova, com argumento novo.
+
+### Arquitetura
+
+#### Clean Architecture
+
+| Documento | O que fecha |
+|---|---|
+| [`overview.md`](architecture/clean-architecture/overview.md) | Camadas, pastas e regras de dependência do app (PyQt6 + Python), com a tabela única de dependências. **Começar por aqui** |
+| [`app-infrastructure.md`](architecture/clean-architecture/app-infrastructure.md) | Infraestrutura da aplicação: storage, bus de eventos, status bar, observabilidade |
+
+#### Networking
+
+| Documento | O que fecha |
+|---|---|
+| [`overview.md`](architecture/networking/overview.md) | O módulo `core/network/` |
+
+### Backend
+
+| Documento | O que fecha |
+|---|---|
+| [`overview.md`](backend/overview.md) | Estrutura do módulo `backend/`: rotas, padrões, data source. **Começar por aqui** |
+| [`local-integration.md`](backend/local-integration.md) | Como o backend in-process conversa com a camada de network, via `LocalClient` |
+| [`routes-decision.md`](backend/routes-decision.md) | Por que o roteamento é Flask com `test_client()` |
 
 ### Código
 
@@ -34,7 +57,7 @@ Convenções aplicadas em qualquer camada ou módulo, não específicas de uma a
 - **Cada regra tem um documento dono só, aqui** — nos outros lugares vira link, nunca cópia
 - Só Markdown, escrito no presente: sem histórico, sem datas, sem nomes de pessoas
 - **Futuro, backlog e andamento ficam nos cards do Notion, não aqui**
-- Documentação de um módulo específico fica no próprio módulo (ex.: a Wiki do
+- Documentação de outros módulos fica no próprio módulo (ex.: a Wiki do
   [`MC-DesignSystem`](https://github.com/Maria-Cacau/MC-DesignSystem/wiki))
 
 ## Validação
