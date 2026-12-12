@@ -1,0 +1,18 @@
+name: pre-merge
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled, ready_for_review, converted_to_draft]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  pull-requests: read
+  contents: read
+
+jobs:
+  pre-merge:
+    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/pre-merge.yml@v2
+    secrets:
+      notion-token: ${{ secrets.NOTION_EVIDENCE_TOKEN }}
+      notion-sync-token: ${{ secrets.NOTION_EVIDENCE_SYNC_TOKEN }}
