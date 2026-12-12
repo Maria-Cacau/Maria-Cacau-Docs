@@ -1,10 +1,7 @@
 # Convenções de Código
 
-> Padrões de código Python fechados, aplicados em qualquer camada — não são específicos da
-> Clean Architecture (isso fica em
-> [`architecture/clean-architecture/overview.md`](../architecture/clean-architecture/overview.md):
-> camadas, pastas, regras de dependência). Aqui é o nível abaixo: como o código dentro de cada
-> camada é escrito. Não reabrir sem motivo claro.
+> Padrões de código Python fechados, aplicados em qualquer camada — não são específicos de uma
+> arquitetura. Aqui é como o código dentro de cada camada é escrito. Não reabrir sem motivo claro.
 
 ---
 
@@ -15,8 +12,8 @@
 | Arquitetura | Clean Arch + MVC + Signals |
 | Contratos de camada | ABC para base com comportamento, Protocol para contratos puros |
 | DTOs | `@dataclass` |
-| Funções utilitárias | Funções soltas no módulo, não classes com `@staticmethod` |
-| Imports internos | Relativo (`.`/`..`) dentro do mesmo pacote; absoluto só entre pacotes bem diferentes |
+| Funções utilitárias | Funções soltas no módulo, não classes com `@staticmethod`; exceção: Mapper (ver [Utilitários](#utilitários-e-mappers)) |
+| Imports internos | Relativo (`.`/`..`) dentro do mesmo pacote; absoluto só entre pacotes de topo distintos (ex.: `core/x` × `features/y`) |
 | Nomeação de arquivos | `_prefixo.py` para módulo interno; sem `_` só no que é importado direto por fora |
 | Docstrings e comentários | Ver [`language.md`](language.md) |
 | Idioma | Ver [`language.md`](language.md) |
@@ -32,7 +29,7 @@ adicionar qualquer string visível ao usuário (labels, botões, menus, diálogo
 primeiro em `strings.py` e referenciar a constante na view.
 
 Nunca construir mensagens de erro inline — usar o fluxo de `ErrorModel` (ver seção "ErrorModel"
-abaixo), não o `AppError`/`errors.py` legado (sem uso ativo nas features migradas).
+abaixo), não o `AppError`/`errors.py` legado.
 
 ```python
 # correto
@@ -53,8 +50,8 @@ Ver [`language.md`](language.md#docstrings-e-comentários-independentes-de-conte
 ## Imports Internos
 
 **Dentro do mesmo pacote, import relativo.** Absoluto (`from maria_cacau....`) fica reservado
-para cruzar pacotes bem diferentes — ex.: `core/error/models.py` importando `design_system`, ou
-uma feature importando `core/storage`.
+para cruzar pacotes de topo distintos — ex.: `core/error/models.py` importando `design_system`
+(`core/x` × `design_system`), ou uma feature importando `core/storage` (`features/y` × `core/x`).
 
 ```python
 # core/network/_client.py — módulos irmãos, mesmo pacote
@@ -73,9 +70,8 @@ from maria_cacau.core.storage import SecurityStorage
 from maria_cacau.core.storage._handler import StorageHandler
 ```
 
-Referência: `core/network/` é o exemplo mais consistente disso hoje. Quando um módulo novo entra
-num pacote existente, seguir o padrão dos vizinhos antes de copiar o de outro lugar — foi assim
-que `core/storage/` nasceu com import absoluto por engano (já corrigido).
+Referência: `core/network/` é o exemplo mais consistente. Quando um módulo novo entra num pacote
+existente, seguir o padrão dos vizinhos antes de copiar o de outro lugar.
 
 ---
 
@@ -122,19 +118,15 @@ core/storage/
 └── _security.py   ← com _, mesmo sendo a fachada
 ```
 
-`AuthRepository` importa `from maria_cacau.core.storage import SecurityStorage` — pelo pacote, não
-pelo módulo. Foi exatamente esse import direto ao módulo (`storage.security`, sem `_`) que
-escondeu por um tempo que `_security.py` também deveria ter `_`: parecia uma exceção por estar
-sendo importado de fora, mas era só o import errado — não um motivo estrutural.
+Quem consome importa pelo pacote (`from maria_cacau.core.storage import SecurityStorage`), não
+pelo módulo: ser importado de fora não é um motivo estrutural para tirar o `_`.
 
-**Contraexemplo que não segue a regra hoje, para não confundir:** `core/error/errors.py` e
-`core/error/models.py` estão sem `_`, mas só são consumidos via `core/error/__init__.py`. Não é
-padrão a copiar — é uma inconsistência antiga do repositório. Ao escrever código novo, seguir
-`core/network/` (o exemplo mais consistente), não `core/error/`.
+**Contraexemplo, para não confundir:** `core/error/errors.py` e `core/error/models.py` estão sem
+`_`, mas só são consumidos via `core/error/__init__.py`. Não é padrão a copiar — ao escrever
+código novo, seguir `core/network/`, não `core/error/`.
 
-> Empacotar por tipo/forma (`types/`, `handlers/`) em vez de por colaboração é justamente o erro
-> que [`storage-packaging-future.md`](storage-packaging-future.md) descarta — vale ler se a
-> dúvida for "isso não deveria estar numa pasta?".
+Empacotar por tipo/forma (`types/`, `handlers/`) em vez de por colaboração não é o critério: a
+pasta existe quando há colaboração própria dentro dela, não para agrupar "todos os handlers".
 
 ### `__init__.py` como superfície pública
 
@@ -202,6 +194,29 @@ class CadastroRepository(Protocol):
 Usado quando só há contrato, sem implementação. A classe que implementa não precisa saber que o Protocol existe.
 
 Os dois podem coexistir — cada um no lugar certo.
+
+---
+
+## Utilitários e Mappers
+
+Função utilitária sem estado é **função solta no módulo**, nunca classe com `@staticmethod` só
+para ganhar namespace. **Exceção: Mapper.** Um Mapper é uma classe que agrupa conversões sem
+estado como `@staticmethod` — o nome da classe é o namespace (`OrderMapper.to_model(row)`) e as
+conversões auxiliares ficam como `@staticmethod` privados dela.
+
+```python
+# solta — utilitário comum
+def format_phone(raw: str) -> str: ...
+
+# Mapper — a única forma aceita de classe só com @staticmethod
+class OrderMapper:
+    @staticmethod
+    def to_model(row: Series) -> Order:
+        return Order(meta=OrderMapper._meta(row))
+
+    @staticmethod
+    def _meta(row: Series) -> Meta: ...
+```
 
 ---
 
