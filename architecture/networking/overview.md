@@ -1,7 +1,6 @@
 # Camada de Network — Python
 
 > Documenta o módulo `core/network/` real, exceto onde marcado como backlog/futuro.
-> Origem do design (comparação com GSNetworking, estudo do Swift): [`pocs/architecture/gsnetworking-study.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/pocs/architecture/gsnetworking-study.md).
 > Integração com o backend local (`LocalClient`, contrato do backend): [`backend/local-integration.md`](../../backend/local-integration.md).
 > Pontos de extensão futuros e setup pendente: [`network-backlog.md`](network-backlog.md).
 > Convenção de underscores em arquivo interno de módulo (`_arquivo.py`): [`../clean-architecture/overview.md`](../clean-architecture/overview.md).
@@ -245,7 +244,7 @@ class HTTPClient:
 
 ### `api.py` — API (ABC)
 
-> Corrigido em 23/08/2026 contra o código real (`maria_cacau/core/network/api.py`) — a proposta
+> Implementação (`maria_cacau/core/network/api.py`): a proposta
 > original tinha `method`/`headers`/`params`/`body`/`base_url` como properties sobrescrevíveis
 > mais um `_to_request()` que montava o `HTTPRequest` a partir delas. A implementação real
 > simplificou para um único `HTTPRequest` mutável (`self.parameters`) que a subclasse configura

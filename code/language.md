@@ -61,8 +61,7 @@ threading.Lock() em GoogleSheetsDataSource` é válido, porque quem ler pode abr
 verificar. O que não vale é apontar para algo que só existia na cabeça de quem escreveu, ou numa
 conversa/documento que o código em si não referencia de forma rastreável.
 
-**Data e nome de demanda são para a documentação do projeto** (`Maria-Cacau-Study/demandas/`,
-`decisoes/`), não para o comentário. Uma decisão fechada em 13/09/2026 vira, no código, só o
+**Data e nome de demanda são para a documentação de demandas do projeto**, não para o comentário. Uma decisão fechada numa data vira, no código, só o
 porquê técnico — a data e o "por que discutimos isso" ficam registrados lá, com o histórico da
 demanda; o comentário não precisa (e não deve) linkar de volta pra isso.
 

@@ -1,7 +1,6 @@
 # Módulo Backend — Arquitetura
 
 > Referência técnica do módulo `backend/`: arquitetura, padrões, decisões e estrutura de arquivos.
-> Status e progresso da migração: [`demandas/backend-migration.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/backend-migration.md).
 
 ---
 
@@ -16,11 +15,8 @@ O problema que motivou o backend: as features conhecem `SheetColumns`, `pandas.D
 `core`: `core.network` (contrato de request/response), `core.observability` (log) e `core.storage`
 (credencial da Meta, gravada pelo app ao importar o JSON de credenciais — o backend roda no mesmo
 processo e reaproveita o storage). A credencial do Google continua chegando pronta via `/auth`.
-*(Revisto em 14/09/2026: antes dizia que o backend não importava nada de fora dele.)*
 
 **Fluxo:** `features/ → LocalClient → BackendServer → Route → Service → Repository → DataSource`
-
-> Progresso da migração (o que foi feito, o que falta): [`demandas/backend-migration.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/backend-migration.md).
 
 ---
 
@@ -91,7 +87,7 @@ maria_cacau/backend/
 │   └── address.py                  # normalize_zip, split_city_state, state_from_zip (fallback por faixa de CEP)
 ├── shared/                         # models de domínio compartilhados ENTRE features (não confundir com features/orders/shared/, que é só entre subfeatures de orders)
 │   ├── __init__.py                 # re-exporta Address, Customer, Customization, Delivery, Event, Financial, Order, PaymentItem, ProductItem, Receiver
-│   ├── models.py                   # os dataclasses acima — migrado de features/orders/shared/models.py em 14/09/2026
+│   ├── models.py                   # os dataclasses acima
 │   └── schemas/
 │       └── shared.schema.json      # $defs equivalentes em JSON Schema
 ├── features/
@@ -244,7 +240,7 @@ df[col].astype(str).apply(normalize_decimal)  # "1.234,56" → "1234.56"
 
 ### CEP, cidade/UF e telefone — genérico, não é da Meta
 
-Decidido em 14/09/2026: `utils/address.py`, `utils/phone.py` e `utils/text.py` nasceram dentro de
+`utils/address.py`, `utils/phone.py` e `utils/text.py` nasceram dentro de
 `meta/normalizer.py` (hoje em `orders/subfeatures/conversion/meta/`), mas nada ali tem hash nem sabe que a Meta existe —
 é normalização de dado brasileiro, útil para qualquer feature futura que precise do mesmo dado
 (o cadastro de pedido, por exemplo). Ficou o mesmo critério já aplicado ao data source: separar
@@ -261,7 +257,7 @@ state = state_from_zip(zip_code) or state          # UF pelo CEP; a da cidade s�
 O que fica em `meta/normalizer.py`: só o hash (SHA-256) e a montagem do `user_data` com os nomes
 de campo que a Meta espera (`em`, `ph`, `fn`...) — a parte que de fato é específica da Meta.
 
-> **UF pelo CEP, validada em 14/09/2026.** A UF enviada à Meta sai da faixa do CEP; a UF escrita na
+> **UF pelo CEP.** A UF enviada à Meta sai da faixa do CEP; a UF escrita na
 > coluna Cidade só entra quando não há CEP válido — na planilha ela tem erros de digitação (`GS`, `BH`,
 > UF de outro estado com CEP coerente). A tabela `_CEP_RANGES` foi conferida contra 11.318 pedidos com
 > CEP e UF e contra a ViaCEP (400 CEPs de Brasília e 254 das cidades de Goiás vizinhas). Achado e
@@ -270,7 +266,7 @@ de campo que a Meta espera (`em`, `ph`, `fn`...) — a parte que de fato é espe
 
 ### Envio de conversão — `PUT /orders/<pedido>/conversion`
 
-Decidido em 14/09/2026, com o Gui. Substitui o antigo `GET /conversions/pending/<pedido>` (que
+Substitui o antigo `GET /conversions/pending/<pedido>` (que
 devolvia um diagnóstico da pré-validação) e o `POST /conversions` planejado. O front manda só o
 número do pedido, sem corpo; o backend revalida, envia e grava.
 
@@ -306,7 +302,7 @@ travou.
 gravam nada. Avisos (`Negado` antes, dados incompletos) não bloqueiam e não voltam na resposta —
 o front deduz dos dados do `GET /orders/<pedido>` se quiser mostrar.
 
-**Comprovante no log** (14/09/2026): quando a Meta aceita, o service registra
+**Comprovante no log**: quando a Meta aceita, o service registra
 `META_CONVERSION_SENT  order=  events_received=  fbtrace_id=  test_mode=` **antes** de gravar na planilha —
 se a escrita falhar (`DS20`), o comprovante não se perde. O `fbtrace_id` é o identificador que o suporte
 da Meta usa para rastrear o evento. Na recusa (`MT04`) e no token inválido (`MT03`), o `fbtrace_id` vai
@@ -317,13 +313,11 @@ data do envio.
 **Onde mora:** tudo em `orders/subfeatures/conversion/` (o path já está embaixo de `orders`, e herda
 o `before_request` do pai), incluindo o client da Meta em `meta/`.
 
-**Credencial da Meta: lida do storage do app, não recebida por rota** (decidido em 14/09/2026, a
-pedido do Gui). O backend roda dentro do app, então aproveita isso: o front grava a credencial ao
+**Credencial da Meta: lida do storage do app, não recebida por rota**. O backend roda dentro do app, então aproveita isso: o front grava a credencial ao
 importar o JSON de credenciais (bloco `maria_cacau.meta`, ver abaixo) e o backend lê do mesmo
 `core/storage` — sem mexer no `POST /auth`.
 
-**Formato do JSON de credenciais (14/09/2026 — a leitura do bloco no front entra em PR próprio;
-código salvo em [`demandas/meta-conversions-api/implementation/patches/auth-meta-credentials.patch`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/meta-conversions-api/implementation/patches/auth-meta-credentials.patch)):**
+**Formato do JSON de credenciais:**
 o mesmo arquivo da service account do Google
 ganha um bloco opcional do app. `AuthRepository.configure` tira o bloco com `pop` **antes** de
 autenticar e salvar — a credencial do Google guardada continua idêntica ao arquivo original.
@@ -352,7 +346,7 @@ As chaves ficam num enum compartilhado porque são contrato entre dois consumido
 (front) e quem lê (backend). O `MetaRepository` lê **a cada envio**: trocar a credencial vale no
 próximo clique.
 
-**Dois repositories na subfeature** (decidido em 14/09/2026, a pedido do Gui): `ConversionRepository`
+**Dois repositories na subfeature**: `ConversionRepository`
 (planilha, via `data_source`) e `MetaRepository` (Meta, via HTTP + storage). O service só orquestra
 e não toca storage nem HTTP — o projeto tinha um repository por subfeature só porque nunca tinha
 precisado de dois. Com `test_event_code` preenchido, o envio vai para a área de teste e grava `Teste`.
@@ -381,12 +375,12 @@ pelo backend.
 
 ### `Customer`, `Financial` e `Order` — compartilhados entre features (`backend/shared/`)
 
-> **Estado atual (14/09/2026):** o único consumidor que motivou a pasta (a resposta da
+> **Estado atual:** o único consumidor que motivou a pasta (a resposta da
 > pré-validação, abaixo) foi removido junto com o `GET /conversions/pending`. Hoje só `orders/`
 > usa esses models, mas a pasta **fica em `backend/shared/`** por decisão do Gui. O texto abaixo
 > é o registro de como ela surgiu.
 
-Decidido em 14/09/2026, ao construir a resposta de `conversions/`: em vez de `customer_name`
+Em vez de `customer_name`
 (string solta) e `total` (number solto), `PendingOrder` passou a usar os mesmos models que
 `orders/` já tinha — `Customer` e `Financial` — tanto no dataclass Python quanto no JSON Schema.
 "Os objetos entregues são os mesmos" em vez de dois jeitos diferentes de representar a mesma
@@ -447,7 +441,7 @@ num `schemas/shared.schema.json` da própria feature.
 
 ### `GET /orders/<pedido>` e o objeto `Meta` — dado bruto, sem regra de negócio
 
-Decidido em 14/09/2026, a pedido do Gui: ler um pedido específico é responsabilidade de `orders/`,
+Ler um pedido específico é responsabilidade de `orders/`,
 não de `conversions/` — mesma consistência que `GET /orders` e `GET /orders/payments-pendent` já
 têm. **Contrato idêntico ao de `GET /orders`** — regra do Gui: não muda absolutamente nada no `Order`;
 a mudança se resume a um objeto novo na resposta (`meta`, em **todas** as rotas de `orders/`) e um
@@ -476,7 +470,7 @@ filtro deles conforme o uso". Quem decide se o pedido pode ir para a Meta é só
 
 ### Lista e pedido único juntos, na raiz de `orders/`
 
-Decidido em 14/09/2026, a pedido do Gui. `GET /orders` e `GET /orders/<pedido>` são o mesmo
+`GET /orders` e `GET /orders/<pedido>` são o mesmo
 recurso (`Order`), com o mesmo contrato — só muda "lista" ou "um item". Padrão REST: mesmo
 route/service/repository, duas rotas. A primeira versão tinha `summary/` e `detail/` separados, e
 foi justamente assim que o `meta` divergiu entre as duas rotas; juntos, o contrato ser o mesmo
@@ -498,7 +492,7 @@ Critério para o que continua separado: `payments/` e `deliveries/` são outros 
 contrato (contagem agrupada). Mesmo recurso e mesmo contrato ficam juntos; regra ou formato
 diferente vira subfeature própria.
 
-**Onde mora (decidido em 14/09/2026, a pedido do Gui):** o recurso principal fica na raiz do
+**Onde mora:** o recurso principal fica na raiz do
 pacote `orders/` (`route.py`, `service.py`, `repository.py`, `response/`), e `subfeatures/` guarda só
 as variações. Em Python, o próprio pacote já é o "source" — uma pasta extra (`source/` ou uma
 subfeature chamada `orders/` dentro de `orders/`) seria redundante. De brinde, as rotas do recurso usam o próprio `orders_bp` — some o `orders_list_bp` que existia só
@@ -535,8 +529,7 @@ Vive em `data_source/_google_sheets.py`. Singleton exposto como `data_source: Fi
 
 ## Escrita — `update_order`
 
-Decidido em 14/09/2026, na implementação da demanda [`meta-conversions-api`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/meta-conversions-api/README.md)
-(primeira feature a escrever na planilha). O contrato ficou deliberadamente **agnóstico de qual
+O contrato ficou deliberadamente **agnóstico de qual
 feature está escrevendo** — o data source não sabe que a Meta existe, nem sabe o que é um
 cadastro de pedido. Ele só sabe: registros têm uma chave, campos têm um nome lógico, e um
 conjunto fixo de campos pode ser alterado.
@@ -571,7 +564,7 @@ por exemplo, que `Meta Status` só aceita `Enviado`/`Negado`/`Teste`/`Ignorado` 
 domínio de quem escreve, não da fonte de dados. Essa validação mora na feature que a possui
 (`backend/features/orders/subfeatures/conversion/`, para o caso da Meta), não em `data_source/`.
 
-**Nomes alternativos de coluna e fim do fallback de leitura completa** (14/09/2026). A coluna de data
+**Nomes alternativos de coluna e fim do fallback de leitura completa**. A coluna de data
 de entrega, lida como `SheetCols.DELIVERY_DATE` (`data`), foi renomeada à mão na planilha para
 `DATA POSTAGEM` (com quebra de linha). O `fetch` por data não achava a coluna e caía num fallback que lia a
 planilha inteira com `get_all_values` — devolvendo **todos** os pedidos como se fossem da data pedida
@@ -584,7 +577,7 @@ planilha inteira com `get_all_values` — devolvendo **todos** os pedidos como s
 - Sem a coluna de data, o `fetch` agora levanta `SheetColumnNotFoundError` (`DS19`, `502`) — erro claro
   na tela em vez de dado errado e cota gasta.
 
-**Escrita confere coluna e linha numa só leitura** (15/09/2026, code review). O cabeçalho e as linhas
+**Escrita confere coluna e linha numa só leitura**. O cabeçalho e as linhas
 ficam em cache e a planilha é editada à mão. Antes do `batch_update`, `_locate_for_write` faz **um**
 `batch_get` com o título das colunas de destino, o título da coluna `PEDIDO` e a célula `PEDIDO` da linha
 conhecida. Título que não bate (coluna inserida ou movida com o app aberto) recarrega o cabeçalho e
@@ -592,8 +585,7 @@ descarta as linhas conhecidas; linha que não bate é localizada de novo. Sem a 
 envio gravaria `Enviado` e a data sobre outra coluna. O `_load_schema` preenche os índices antes de marcar
 o cabeçalho como carregado — o prewarm roda fora do lock.
 
-**Custo de cota — cache da aba e das linhas** (decidido em 14/09/2026, após estourar o limite de 60
-leituras/minuto da service account, compartilhado por todos os apps). A cota do Sheets conta
+**Custo de cota — cache da aba e das linhas**. A cota do Sheets conta
 **chamadas**, não volume — então o que importa é quantas requisições cada ação faz:
 
 | Onde | Como | Por quê |
@@ -626,18 +618,14 @@ Retry automático em `429` ficou de fora, por decisão.
 
 ## Operação — Google Sheets
 
-> Migrado e corrigido a partir de `.ai/google_sheets.md` (repo `Maria-Cacau-App`) em 23/08/2026 —
-> aquele arquivo descrevia uma arquitetura anterior ao backend (`CadastroAnalyseHandler`,
-> `SheetsManager`, `core/sheets/`) que não existe mais no código.
-
 **Autenticação:** Service Account do Google Cloud (projeto "Projeto Contagem"). O `.json` da
 service account nunca vai no repositório (`.gitignore`). Configurado pela UI em
 **Segurança → Configurar certificado**. Credenciais salvas via `SecurityStorage` — o cofre do
 sistema operacional quando o dado cabe, arquivo protegido quando não cabe (ver
 [`code/conventions.md`](../code/conventions.md) e [`code/storage-packaging-future.md`](../code/storage-packaging-future.md)).
 
-**Escopo de autenticação:** `spreadsheets` (leitura e escrita) desde 14/09/2026, na
-`_google_sheets.py`. Era `spreadsheets.readonly` até a demanda `meta-conversions-api` precisar
+**Escopo de autenticação:** `spreadsheets` (leitura e escrita), em
+`_google_sheets.py`. Era `spreadsheets.readonly` até o backend precisar
 escrever — o escopo é pedido na hora de autenticar (`Credentials.from_service_account_info`), não
 vive na credencial em si: a mesma service account, com escopo diferente, autentica com permissões
 diferentes.
@@ -646,8 +634,7 @@ diferentes.
 `~/.mariacacau/sheets.json` (via `CacheStorage`) → aparece em **Arquivo → Planilhas conectadas**.
 
 **Convenção de datas:** formato no Sheets é `DD/MM/YY` ou `DD/MM/YYYY`. Ordenação sempre via
-`to_datetime` (nunca sort lexicográfico) — ver [`demandas/bugfix-v5.0.1.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/bugfix-v5.0.1.md) para o bug que isso
-já causou uma vez.
+`to_datetime` (nunca sort lexicográfico).
 
 ---
 
@@ -669,18 +656,16 @@ já causou uma vez.
 - **Contrato de erros em duas camadas:** `DataSourceError` carrega `code`, `user_message`, `dev_message` (agnóstico de transporte). `BackendError` em `backend/errors/` adiciona `http_status`. `_mapper.py` faz a tradução via tabela `{DataSourceError type → http_status}`. `@app.errorhandler(DataSourceError)` no `_server.py` captura tudo automaticamente.
 - **Códigos de erro `DS01–DS22`:** prefixo `DS` para DataSource, numerados na ordem de declaração em `_errors.py`. Quando o MySQL substituir o Google Sheets, novos erros entram com prefixo diferente (ex: `MY01`).
 - **Validação de coluna no data source, validação de valor na feature:** `WRITABLE_COLS` (quais campos podem ser escritos) é preocupação do data source, porque protege a planilha compartilhada de qualquer feature. O vocabulário aceito dentro de um campo (ex: os quatro valores de `Meta Status`) é regra de negócio de quem escreve, e mora na feature dona daquele domínio — nunca em `data_source/`.
-- **Recurso principal na raiz da feature, variações em `subfeatures/`:** `GET /orders` e `GET /orders/<pedido>` usam o próprio `orders_bp`. (Até 14/09/2026 ficavam numa subfeature `summary`, com `summary_bp` para não colidir com o pai.)
+- **Recurso principal na raiz da feature, variações em `subfeatures/`:** `GET /orders` e `GET /orders/<pedido>` usam o próprio `orders_bp`.
 
 ---
 
 ## Referências
 
-- [`demandas/backend-migration.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/backend-migration.md) — progresso da migração (status de tarefas)
 - [`backend/routes-decision.md`](routes-decision.md) — comparação Flask vs funções diretas (decisão: Flask)
-- [`pocs/backend/poc-studies.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/pocs/backend/poc-studies.md) — rascunho das classes (algumas decisões foram revisadas)
 - [`architecture/networking/overview.md`](../architecture/networking/overview.md) — design do módulo network
 - `maria_cacau/backend/shared/models.py` — dataclasses do domínio, compartilhados entre features
 - `maria_cacau/backend/features/orders/shared/mapper.py` — OrderMapper
 - `maria_cacau/backend/data_source/sheet_mapper.py` — mapeamento de colunas/tabs + slots
 - `maria_cacau/backend/shared/schemas/shared.schema.json` — JSON Schema compartilhado entre features
-- `maria_cacau/features/home/sub_features/orders_pendent/` — primeira feature a migrar
+- `maria_cacau/features/home/sub_features/orders_pendent/`

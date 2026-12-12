@@ -8,8 +8,7 @@ padrões de código. Os outros repositórios e as skills do
 
 Comece por [Arquitetura](#arquitetura) para a estrutura do sistema e por [Código](#código) para
 a escrita. Decisão fechada não se reabre sem motivo claro — mudança é uma decisão nova, com
-argumento novo. Progresso e status de trabalho não moram aqui: vivem nas demandas do
-[`Maria-Cacau-Study`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/README.md).
+argumento novo. Progresso e status de trabalho não moram aqui.
 
 ### Arquitetura
 

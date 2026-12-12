@@ -28,7 +28,7 @@ O MCDomain resolveria apenas os *entity models* — os view-models continuam na 
 
 ## Solução Atual (na prática, não import direto)
 
-> Corrigido em 23/08/2026 após checar o código real: a app **não** importa models do backend
+> A app **não** importa models do backend
 > diretamente — isso violaria a regra de dependência (`features/` só importa de `core/`,
 > `design_system/`, `assets/`, nunca de `backend/`, ver [`overview.md`](overview.md)). A ideia de "importar
 > direto por estarem no mesmo processo" nunca foi implementada.
@@ -55,8 +55,7 @@ que só passa a existir quando o backend virar remoto.
 
 ## Quando Criar o MCDomain
 
-**Gatilho:** quando o backend virar FastAPI remoto (Railway) — plano completo dessa migração
-(banco de dados, telas prioritárias, abordagem incremental) em [`demandas/database-migration-planning.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/database-migration-planning.md).
+**Gatilho:** quando o backend virar FastAPI remoto (Railway) (banco de dados, telas prioritárias, abordagem incremental).
 
 Nesse momento, o `backend/` e a app PyQt6 serão projetos separados. A app vai consumir JSON HTTP de um servidor real. Para não duplicar os models, faz sentido um pacote Python independente:
 

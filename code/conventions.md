@@ -75,8 +75,7 @@ from maria_cacau.core.storage._handler import StorageHandler
 
 Referência: `core/network/` é o exemplo mais consistente disso hoje. Quando um módulo novo entra
 num pacote existente, seguir o padrão dos vizinhos antes de copiar o de outro lugar — foi assim
-que `core/storage/` nasceu com import absoluto por engano (corrigido na demanda
-[`meta-conversions-api`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/meta-conversions-api/README.md), etapa 0 — Storage).
+que `core/storage/` nasceu com import absoluto por engano (já corrigido).
 
 ---
 

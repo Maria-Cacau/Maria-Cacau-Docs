@@ -1,7 +1,6 @@
 # Empacotar `core/storage/` (Ideia Futura, Não Adotada)
 
-> Registro de uma pergunta levantada e respondida durante a implementação do Storage seguro
-> (demanda [`meta-conversions-api`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/meta-conversions-api/README.md), etapa 0).
+> Registro de uma pergunta levantada e respondida durante a implementação do Storage seguro.
 > Não implementar agora — o gatilho de quando reconsiderar está descrito abaixo.
 
 ---
@@ -70,7 +69,7 @@ core/storage/
 ## Por que só nesse ponto
 
 Empacotar antes de sentir esse peso seria estrutura por precaução, não por necessidade — o mesmo
-critério que o projeto já aplica em [`demandas/storage-refactor/README.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/storage-refactor/README.md) (contrato não ganha
+critério que o projeto já aplica ao contrato de storage (não ganha
 `retrieve_all`/`save_changes` até haver uso real) e em [`backend/shared-domain-future.md`](../backend/shared-domain-future.md) (não
 formalizar contrato em pacote separado antes da migração que o justifica).
 

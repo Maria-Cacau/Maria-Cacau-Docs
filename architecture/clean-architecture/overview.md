@@ -2,7 +2,6 @@
 
 > Decisões e padrões fechados de arquitetura para o projeto (PyQt6 + Python).
 > Não reabrir sem motivo claro.
-> Estudo exploratório que originou essas decisões: [`pocs/architecture/pre-study.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/pocs/architecture/pre-study.md).
 > Convenções de código (signals, contratos, DTOs, ErrorModel, imports, nomeação de arquivo):
 > [`../../code/conventions.md`](../../code/conventions.md).
 
@@ -13,16 +12,14 @@
 App desktop PyQt6 + Python para a loja Maria Cacau. Lê dados de uma planilha Google Sheets e
 exibe resumos operacionais (entregas do dia, produtos por período, validação de CPF, etc.).
 Objetivo final: substituir o acesso direto à planilha por um backend FastAPI remoto (Railway) —
-por ora o backend roda in-process (ver [`backend/local-integration.md`](../../backend/local-integration.md)). Motivação e
-plano completo dessa migração futura (banco de dados, telas prioritárias, abordagem incremental):
-[`demandas/database-migration-planning.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/database-migration-planning.md).
+por ora o backend roda in-process (ver [`backend/local-integration.md`](../../backend/local-integration.md)). A migração
+futura envolve banco de dados, telas prioritárias e abordagem incremental.
 
 **Tech stack:** Python 3.13 · PyQt6 · pandas · matplotlib + seaborn (gráficos) · gspread + google-auth
 (Google Sheets) · Nuitka (empacotamento, gera `.exe`/`.app`) · direnv + venv (ambiente).
 
 **Telas do app:** Produtos (`summary`), Entregas (`delivery`), Verificar CPF (`cpf_validation`), Enviar conversão para a Meta
-(`meta_conversion`, menu Funcionalidades, desde 14/09/2026 na branch `feature/meta-front`) — ativas. Nota Fiscal e Frete — placeholders "Em breve" (não implementadas ainda). Novo Pedido —
-backlog, ver [`demandas/cadastro-pedido/`](https://github.com/Maria-Cacau/Maria-Cacau-Study/tree/main/demandas/cadastro-pedido/).
+(`meta_conversion`, menu Funcionalidades) — ativas. Nota Fiscal e Frete — placeholders "Em breve" (não implementadas ainda). Novo Pedido — não implementada.
 
 Infraestrutura transversal (EventBus, storage, status bar, observability, DSChart): `app-infrastructure.md`.
 
@@ -145,9 +142,4 @@ O `__init__.py` de cada feature exporta apenas o Controller — o View é detalh
 
 - [`../../code/conventions.md`](../../code/conventions.md) — signals como delegates, contratos de camada (ABC/Protocol), DTOs, ErrorModel, imports internos, nomeação de arquivo
 - `app-infrastructure.md` — EventBus, storage, status bar, observability, DSChart, fonte única de verdade
-- [`pocs/architecture/pre-study.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/pocs/architecture/pre-study.md) — estudo comparativo iOS/Swift → PyQt/Python (origem destas decisões)
 - [`backend/overview.md`](../../backend/overview.md) — referência técnica do módulo backend
-- [`demandas/design-system/decisoes/arquitetura/module-architecture.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/design-system/decisoes/arquitetura/module-architecture.md) — organização do módulo `design_system/`
-- [`demandas/feature-migration.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/feature-migration.md) — histórico e status da migração das features para este padrão
-- [`demandas/README.md`](https://github.com/Maria-Cacau/Maria-Cacau-Study/blob/main/demandas/README.md) — roadmap macro do projeto e status de todas as demandas
-- [`demandas/cadastro-pedido/study/`](https://github.com/Maria-Cacau/Maria-Cacau-Study/tree/main/demandas/cadastro-pedido/study/) — análise da planilha e design da feature Novo Pedido

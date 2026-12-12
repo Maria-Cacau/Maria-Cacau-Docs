@@ -1,9 +1,5 @@
 # Infraestrutura da Aplicação
 
-> Migrado e corrigido a partir de `.ai/architecture.md` (repo `Maria-Cacau-App`) em 23/08/2026 —
-> aquele arquivo cobria arquitetura de projeto, não só o repo, então centralizou aqui. Corrigido
-> contra o código real onde divergia (backend não está mais "em desenvolvimento", `nota_fiscal`
-> e `shipping_rate` foram removidas, não migradas).
 > Visão geral de camadas: [`overview.md`](overview.md). Convenções de código:
 > [`../../code/conventions.md`](../../code/conventions.md).
 
