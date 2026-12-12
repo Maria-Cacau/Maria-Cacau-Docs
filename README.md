@@ -67,11 +67,12 @@ Convenções aplicadas em qualquer camada ou módulo, não específicas de uma a
 | Workflow | O que confere |
 | --- | --- |
 | `docs-ci` | Links relativos e âncoras de título (lychee, offline) e markdownlint |
-| `pre-merge` | Título do PR com o card; evidência dispensada pela label `no-evidence` |
+| `pre-merge` | Título do PR com o card e o tipo de release; evidência dispensada pela label `no-evidence` |
+| `docs-eval` | Uma IA responde os casos de `evals/` lendo só este repo; informativo |
 | `workflow-audit` | Os próprios workflows |
 
 ## Como contribuir
 
 Segue o [padrão da organização](https://github.com/Maria-Cacau/.github/blob/main/.github/CONTRIBUTING.md):
-branch `docs/<nome>` a partir da `main`, PR com o título `[KTK-<n>] Docs - <texto>` e as labels
+branch `docs/<nome>` a partir da `main`, PR com o título `[KTK-<n>][NONE] Docs - <texto>` e as labels
 `documentation` e `no-evidence`.

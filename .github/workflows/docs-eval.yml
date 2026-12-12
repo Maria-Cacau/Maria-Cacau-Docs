@@ -1,0 +1,13 @@
+name: docs-eval
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docs-eval:
+    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/docs-eval.yml@v2
+    secrets:
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
