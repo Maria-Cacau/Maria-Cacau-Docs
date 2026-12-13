@@ -8,7 +8,7 @@
 ## Camada de Storage (`core/storage/`)
 
 | Classe | Backend | Uso |
-|---|---|---|
+| --- | --- | --- |
 | `StorageHandler[T]` | — | ABC com `save / retrieve / delete / clean_all` |
 | `SecurityStorage` | Cofre do SO (Keychain / Credential Manager) quando o dado cabe; arquivo `~/.mariacacau/<key>.credential` (chmod 600) quando não cabe ou quando não há cofre disponível | Segredos: credenciais da Service Account, token da Meta |
 | `CacheStorage` | JSON em `~/.mariacacau/` | Planilhas salvas (`sheets.json`), configuração da Meta |
@@ -27,16 +27,19 @@ lê).
 
 ## EventBus (`core/bus.py`)
 
-Todos os signals globais do app vivem no singleton `bus` (`_EventBus(QObject)`). Viewmodels/repositories emitem; controllers e a status bar subscrevem. Errors de feature (ex: `AuthSignals.error`, `SheetsSignals.error`) continuam locais — são específicos de cada feature e não precisam de visibilidade global.
+Todos os signals globais do app vivem no singleton `bus` (`_EventBus(QObject)`). Viewmodels/repositories emitem;
+controllers e a status bar subscrevem. Errors de feature (ex: `AuthSignals.error`, `SheetsSignals.error`) continuam
+locais — são específicos de cada feature e não precisam de visibilidade global.
 
 | Grupo | Signals |
-|---|---|
+| --- | --- |
 | App | `app_init_finished` |
 | Auth | `credentials_configured`, `credentials_cleared` |
 | Sheets | `sheet_connected(obj)`, `sheet_selected(obj)`, `sheet_renamed(obj)`, `sheet_removed(obj)` |
 | Requests | `request_started(obj)`, `request_finished(obj)` |
 
-`request_started` / `request_finished` são emitidos nos **repositories**, antes e depois da chamada HTTP (em `finally`, garante decremento mesmo em erro).
+`request_started` / `request_finished` são emitidos nos **repositories**, antes e depois da chamada HTTP (em `finally`,
+garante decremento mesmo em erro).
 
 ---
 
@@ -47,7 +50,7 @@ Feature própria (`domain/` + `presentation/`, sem `data/`) — barra fixa na ba
 ### Estados (`StatusBarState`)
 
 | Estado | Cor | Condição |
-|---|---|---|
+| --- | --- | --- |
 | `NO_CREDENTIALS` | Amarelo `#A07800` | Credenciais não configuradas |
 | `NO_SHEET` | Amarelo `#A07800` | Credenciais OK, nenhuma planilha selecionada |
 | `CONNECTED` | Verde `#388e3c` | Credenciais + planilha conectada |
@@ -56,7 +59,7 @@ Feature própria (`domain/` + `presentation/`, sem `data/`) — barra fixa na ba
 ### Fluxo de signals
 
 | Signal | Efeito na barra |
-|---|---|
+| --- | --- |
 | `app_init_finished` | Lê `session` e define estado inicial |
 | `credentials_configured` | → `NO_SHEET` |
 | `credentials_cleared` | → `NO_CREDENTIALS`, reseta contador de busy |
@@ -65,16 +68,19 @@ Feature própria (`domain/` + `presentation/`, sem `data/`) — barra fixa na ba
 | `request_started` | Incrementa `_busy_count`; se chegar a 1 → `BUSY` |
 | `request_finished` | Decrementa `_busy_count`; se chegar a 0 → restaura estado base |
 
-O `_busy_count` suporta múltiplas requisições simultâneas: a cor laranja persiste enquanto qualquer req estiver em andamento.
+O `_busy_count` suporta múltiplas requisições simultâneas: a cor laranja persiste enquanto qualquer req estiver em
+andamento.
 
 ---
 
 ## Observabilidade (`core/observability.py`)
 
-Singleton `observability` com enum `AppEvent`. Cobre eventos de nível de aplicação (início/fim, ações de usuário). Requests HTTP têm observabilidade própria em `core/network/_observability.py` (`NetworkEvent` + `track()`) — ver [`networking/overview.md`](../networking/overview.md).
+Singleton `observability` com enum `AppEvent`. Cobre eventos de nível de aplicação (início/fim, ações de usuário).
+Requests HTTP têm observabilidade própria em `core/network/_observability.py` (`NetworkEvent` + `track()`) — ver
+[`networking/overview.md`](../networking/overview.md).
 
 | Evento | Extra kwargs | Quando |
-|---|---|---|
+| --- | --- | --- |
 | `APP_START` | — | App inicializado |
 | `APP_CLOSE` | — | Janela fechada (`closeEvent`) |
 | `QUERY_ENTREGAS` | `date=`, `duration_s=` | Consulta de entregas com sucesso |
@@ -95,16 +101,19 @@ Para adicionar um novo evento: acrescentar valor ao `AppEvent` e chamar `observa
 
 ## Threading
 
-Padrão de todas as features: `ThreadPoolExecutor(max_workers=1)` no `ViewModel`. Operações com I/O (chamadas ao backend) rodam em background; o resultado volta pra main thread via `pyqtSignal`. Operações de cache local (leitura de JSON) são síncronas — sem thread.
+Padrão de todas as features: `ThreadPoolExecutor(max_workers=1)` no `ViewModel`. Operações com I/O (chamadas ao backend)
+rodam em background; o resultado volta pra main thread via `pyqtSignal`. Operações de cache local (leitura de JSON) são
+síncronas — sem thread.
 
 ---
 
 ## Gráficos (`DSChart`)
 
-Componente `design_system/components/chart/` — widget reutilizável baseado em `matplotlib` + `seaborn`, embutido diretamente nas views via Qt.
+Componente `design_system/components/chart/` — widget reutilizável baseado em `matplotlib` + `seaborn`, embutido
+diretamente nas views via Qt.
 
 | Símbolo | Descrição |
-|---|---|
+| --- | --- |
 | `DSChartType` | Enum `BAR` / `PIE` — tipo de visualização |
 | `DSChart` | `QWidget` com `FigureCanvasQTAgg` dentro de `QScrollArea` |
 | `update_data(data, title)` | Alimenta o gráfico com dados novos e re-renderiza |
@@ -113,24 +122,29 @@ Componente `design_system/components/chart/` — widget reutilizável baseado em
 | `copy_to_clipboard()` | Exporta o gráfico como PNG para a área de transferência (150 dpi) |
 | `save_to_file()` | Salva como PNG ou SVG via diálogo de arquivo |
 
-**Scroll horizontal**: para gráficos de barras com muitos itens, o canvas é redimensionado via `canvas.resize(n * 22px, viewport_h)` — se ultrapassar o viewport, a barra de scroll cinza aparece automaticamente.
+**Scroll horizontal**: para gráficos de barras com muitos itens, o canvas é redimensionado via
+`canvas.resize(n * 22px, viewport_h)` — se ultrapassar o viewport, a barra de scroll cinza aparece automaticamente.
 
-**Paleta**: barras usam `YlOrBr` invertido (marrom escuro nas maiores quantidades); pizza usa `Set2`. Labels de pizza com >10 fatias vão para legenda lateral.
+**Paleta**: barras usam `YlOrBr` invertido (marrom escuro nas maiores quantidades); pizza usa `Set2`. Labels de pizza
+com >10 fatias vão para legenda lateral.
 
-**Uso nas views**: `summary/presentation/view.py` usa `DSChart(DSChartType.BAR)` com `DSComboBox` pra alternar pra pizza; `delivery/presentation/view.py` usa `DSChart(DSChartType.PIE)` fixo (modalidades de entrega).
+**Uso nas views**: `summary/presentation/view.py` usa `DSChart(DSChartType.BAR)` com `DSComboBox` pra alternar pra
+pizza; `delivery/presentation/view.py` usa `DSChart(DSChartType.PIE)` fixo (modalidades de entrega).
 
 ---
 
 ## Assets (`asset()`)
 
-Qualquer path de asset deve ser resolvido via `asset('images/foo.png')` de `maria_cacau/__init__.py`. Internamente usa `Path(__file__).parent / 'assets' / relative_path`, garantindo resolução correta tanto em dev quanto no `.exe` compilado pelo Nuitka.
+Qualquer path de asset deve ser resolvido via `asset('images/foo.png')` de `maria_cacau/__init__.py`. Internamente usa
+`Path(__file__).parent / 'assets' / relative_path`, garantindo resolução correta tanto em dev quanto no `.exe` compilado
+pelo Nuitka.
 
 ---
 
 ## Fonte Única de Verdade
 
 | O quê | Onde |
-|---|---|
+| --- | --- |
 | Versão, ano e empresa | `pyproject.toml` (`[project]` e `[tool.maria-cacau]`) |
 | Metadados do app (nome exibido, copyright, ícones) | `maria_cacau/__init__.py` (lê do `pyproject.toml`) |
 | Textos de UI | `maria_cacau/assets/strings.py` |

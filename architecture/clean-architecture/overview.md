@@ -20,7 +20,8 @@ acesso à planilha passa por um backend local que roda in-process — ver
 **Telas do app:** Produtos (`summary`), Entregas (`delivery`), Verificar CPF (`cpf_validation`) e
 Enviar conversão para a Meta (`meta_conversion`, menu Funcionalidades).
 
-Infraestrutura transversal (EventBus, storage, status bar, observability, DSChart): [`app-infrastructure.md`](app-infrastructure.md).
+Infraestrutura transversal (EventBus, storage, status bar, observability, DSChart):
+[`app-infrastructure.md`](app-infrastructure.md).
 
 ---
 
@@ -66,7 +67,7 @@ flowchart LR
 ### Responsabilidades
 
 | Camada | Responsabilidade |
-|---|---|
+| --- | --- |
 | View | Cria widgets, emite signals de domínio, zero lógica |
 | Controller | Conecta signals, orquestra fluxo, chama UseCases |
 | UseCase | Regras de negócio, filtros, transformações |
@@ -109,16 +110,19 @@ feature/
 
 - Features independentes do fluxo de `home/` vivem em `features/<nome>/` (ex: `features/auth/`, `features/sheets/`)
 - Sub-features da janela principal vivem em `features/home/sub_features/<nome>/`
-- Código reaproveitado por mais de uma feature vive em `features/_shared/` (ex: `ErrorMapper`, que converte o corpo de erro do backend em `ErrorModel`). Só entra ali quando existe mais de um consumidor de verdade — model de uma feature só fica na feature
+- Código reaproveitado por mais de uma feature vive em `features/_shared/` (ex: `ErrorMapper`, que converte o corpo de
+  erro do backend em `ErrorModel`). Só entra ali quando existe mais de um consumidor de verdade — model de uma feature
+  só fica na feature
 
-O `__init__.py` de cada feature exporta apenas o Controller — o View é detalhe interno. Nomeação de arquivos com `_` e imports: [`code/conventions.md`](../../code/conventions.md).
+O `__init__.py` de cada feature exporta apenas o Controller — o View é detalhe interno. Nomeação de arquivos com `_` e
+imports: [`code/conventions.md`](../../code/conventions.md).
 
 ---
 
 ## Regras de Dependência entre Módulos
 
 | Módulo | Pode importar de |
-|---|---|
+| --- | --- |
 | `design_system/` | `assets/` apenas — zero dependência de `core` ou `features` |
 | `core/` | `design_system/` |
 | `features/` | `core/`, `design_system/`, `assets/` |
@@ -130,6 +134,8 @@ Esta é a única tabela de dependências do projeto; os outros documentos linkam
 
 ## Referências
 
-- [`../../code/conventions.md`](../../code/conventions.md) — signals como delegates, contratos de camada (ABC/Protocol), DTOs, ErrorModel, imports internos, nomeação de arquivo
-- [`app-infrastructure.md`](app-infrastructure.md) — EventBus, storage, status bar, observability, DSChart, fonte única de verdade
+- [`../../code/conventions.md`](../../code/conventions.md) — signals como delegates, contratos de camada (ABC/Protocol),
+  DTOs, ErrorModel, imports internos, nomeação de arquivo
+- [`app-infrastructure.md`](app-infrastructure.md) — EventBus, storage, status bar, observability, DSChart, fonte única
+  de verdade
 - [`backend/overview.md`](../../backend/overview.md) — referência técnica do módulo backend

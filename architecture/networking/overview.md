@@ -1,7 +1,8 @@
 # Camada de Network — Python
 
 > Documenta o módulo `core/network/`.
-> Integração com o backend local (`LocalClient`, contrato do backend): [`backend/local-integration.md`](../../backend/local-integration.md).
+> Integração com o backend local (`LocalClient`, contrato do backend):
+> [`backend/local-integration.md`](../../backend/local-integration.md).
 > Nomeação de arquivo interno (`_arquivo.py`): [`code/conventions.md`](../../code/conventions.md).
 
 ---
@@ -32,7 +33,8 @@ maria_cacau/
         └── api.py            ← class API (ABC)                   (nível alto)
 ```
 
-`api.py` não leva `_` porque é herdado de fora do pacote; a regra está em [`code/conventions.md`](../../code/conventions.md#nomeação-de-arquivos-quando-levar-_).
+`api.py` não leva `_` porque é herdado de fora do pacote; a regra está em
+[`code/conventions.md`](../../code/conventions.md#nomeação-de-arquivos-quando-levar-_).
 
 ---
 
@@ -50,7 +52,8 @@ class HTTPMethod(StrEnum):
     DELETE = "DELETE"
 ```
 
-`StrEnum` (Python 3.11+) faz com que `HTTPMethod.GET == "GET"` seja verdadeiro — não precisa de `.value` em lugar nenhum.
+`StrEnum` (Python 3.11+) faz com que `HTTPMethod.GET == "GET"` seja verdadeiro — não precisa de `.value` em lugar
+nenhum.
 
 ---
 
@@ -69,7 +72,8 @@ class HTTPRequest:
     body:    dict | None           = None     # payload JSON (POST/PUT)
 ```
 
-Só carrega dados. Nenhuma lógica aqui — DTO puro. `path` é obrigatório, `method` default `GET` — é o que permite `API.__init__` criar `self.parameters = HTTPRequest(path=self.path)` sem especificar método.
+Só carrega dados. Nenhuma lógica aqui — DTO puro. `path` é obrigatório, `method` default `GET` — é o que permite
+`API.__init__` criar `self.parameters = HTTPRequest(path=self.path)` sem especificar método.
 
 ---
 
@@ -93,7 +97,8 @@ class HTTPResponse:
         return 200 <= self.status_code < 300
 ```
 
-O `json()` fica aqui por conveniência, mas o decode para um tipo específico é responsabilidade do consumer (via `API.entity()`).
+O `json()` fica aqui por conveniência, mas o decode para um tipo específico é responsabilidade do consumer (via
+`API.entity()`).
 
 ---
 
@@ -165,7 +170,7 @@ def get_client() -> HTTPClientContract:
 **Cenários suportados:**
 
 | Cenário | Como usar |
-|---------|-----------|
+| --------- | ----------- |
 | Backend local | `configure(LocalClient(backend=BackendServer()))` no `AppCoordinator` — ver [`backend/local-integration.md`](../../backend/local-integration.md) |
 | Testes / mock | `override(FakeClient())` — qualquer objeto com `execute()`, ver "Como o consumer usa" abaixo |
 
@@ -189,7 +194,8 @@ class HTTPClientContract(Protocol):
     def execute(self, request: HTTPRequest) -> HTTPResponse: ...
 ```
 
-> A implementação `LocalClient` (também em `_client.py`) roteia para o backend in-process — ver [`backend/local-integration.md`](../../backend/local-integration.md).
+> A implementação `LocalClient` (também em `_client.py`) roteia para o backend in-process — ver
+> [`backend/local-integration.md`](../../backend/local-integration.md).
 
 ---
 
@@ -237,7 +243,8 @@ class API(ABC):
         return cls(**self.call().json())
 ```
 
-A subclasse configura `self.parameters` (um `HTTPRequest`) no seu próprio `__init__` — método, headers, params, body são atributos mutáveis do `HTTPRequest`, não properties da `API`.
+A subclasse configura `self.parameters` (um `HTTPRequest`) no seu próprio `__init__` — método, headers, params, body são
+atributos mutáveis do `HTTPRequest`, não properties da `API`.
 
 ---
 

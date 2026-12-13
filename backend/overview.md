@@ -51,9 +51,13 @@ Feature (use_case)
 
 - **Route:** zero lógica. Valida conexão via `before_request`, chama service, chama mapper, devolve `jsonify`.
 - **Service:** recebe DataFrame (ou dict, na leitura por chave), aplica regras de negócio, monta objetos de domínio.
-- **Mapper:** transforma resultado do service em dict JSON-ready (`dataclasses.asdict`). Fica no mesmo arquivo do service.
-- **Repository:** recebe `list[dict]`/`dict` do data source, converte para `DataFrame` (ou usa o dict direto) com cast numérico das colunas do seu domínio.
-- **DataSource:** acessa a planilha. Leitura com otimização de dois passes; escrita restrita a um conjunto de colunas conhecido, resolvendo a linha pela chave de domínio — a linha guardada de uma busca anterior só é usada depois de conferir a célula `PEDIDO` dela (ver "Custo de cota — cache da aba e das linhas").
+- **Mapper:** transforma resultado do service em dict JSON-ready (`dataclasses.asdict`). Fica no mesmo arquivo do
+  service.
+- **Repository:** recebe `list[dict]`/`dict` do data source, converte para `DataFrame` (ou usa o dict direto) com cast
+  numérico das colunas do seu domínio.
+- **DataSource:** acessa a planilha. Leitura com otimização de dois passes; escrita restrita a um conjunto de colunas
+  conhecido, resolvendo a linha pela chave de domínio — a linha guardada de uma busca anterior só é usada depois de
+  conferir a célula `PEDIDO` dela (ver "Custo de cota — cache da aba e das linhas").
 
 ---
 
@@ -157,7 +161,7 @@ maria_cacau/backend/
 ## Rotas Definidas
 
 | Método | Path | Blueprint | Descrição |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `POST` | `/auth` | `auth_bp` | Recebe `credentials` (dict) + `sheet_id` e autentica o DataSource em memória |
 | `DELETE` | `/auth` | `auth_bp` | Limpa credenciais e vm do DataSource em memória (mantém `sheet_id`) |
 | `PUT` | `/sheet/{sheet_id}` | `sheet_bp` | Seleciona a planilha ativa no DataSource (mantém credenciais) |
@@ -174,7 +178,8 @@ maria_cacau/backend/
 
 ### Blueprint re-export chain com blueprint pai
 
-`orders/route.py` cria o blueprint pai `orders_bp`, que tem as rotas do próprio recurso e agrega os sub-blueprints. `orders/__init__.py` só re-exporta. O `_server.py` registra só o pai:
+`orders/route.py` cria o blueprint pai `orders_bp`, que tem as rotas do próprio recurso e agrega os sub-blueprints.
+`orders/__init__.py` só re-exporta. O `_server.py` registra só o pai:
 
 ```python
 # orders/route.py
@@ -203,7 +208,9 @@ from .features import orders_bp
 _app.register_blueprint(orders_bp)
 ```
 
-Ao adicionar uma nova subfeature de orders, basta registrá-la em `subfeatures/__init__.py` — ela herda automaticamente o `before_request` do pai. Rotas de infra (`auth`, `sheet`) são registradas diretamente em `_server.py` e **não** herdam o `check_connection`.
+Ao adicionar uma nova subfeature de orders, basta registrá-la em `subfeatures/__init__.py` — ela herda automaticamente o
+`before_request` do pai. Rotas de infra (`auth`, `sheet`) são registradas diretamente em `_server.py` e **não** herdam o
+`check_connection`.
 
 `GET /orders/<number>` (dinâmica) convive sem conflito com `GET /orders/payments-pendent` e `GET
 /orders/deliveries` (estáticas) — o Werkzeug sempre prioriza rota estática sobre dinâmica no mesmo
@@ -217,11 +224,13 @@ Cada subfeature tem seu próprio repository. O repository é o único lugar que:
 - Converte `list[dict]` → `DataFrame`
 - Faz cast numérico das colunas **do seu domínio**
 
-`PaymentsRepository` converte financeiro, produtos e parcelas. `DeliveriesRepository` retorna o DataFrame bruto (sem cast, pois não precisa de números).
+`PaymentsRepository` converte financeiro, produtos e parcelas. `DeliveriesRepository` retorna o DataFrame bruto (sem
+cast, pois não precisa de números).
 
 ### OrderMapper
 
-`shared/mapper.py` centraliza a conversão de uma linha do DataFrame em um `Order` completo. Evita duplicação entre subfeatures que precisam do model completo:
+`shared/mapper.py` centraliza a conversão de uma linha do DataFrame em um `Order` completo. Evita duplicação entre
+subfeatures que precisam do model completo:
 
 ```python
 # Em qualquer service de orders:
@@ -230,11 +239,13 @@ return [OrderMapper.to_model(row) for _, row in df.iterrows()]
 
 ### Slots de produto e pagamento
 
-Constantes `PAYMENT_SLOTS = 6` e `PRODUCT_SLOTS = 7` em `sheet_mapper.py`, exportadas pelo `data_source/__init__.py`. Qualquer `range` que itere slots usa essas constantes — fonte única de verdade.
+Constantes `PAYMENT_SLOTS = 6` e `PRODUCT_SLOTS = 7` em `sheet_mapper.py`, exportadas pelo `data_source/__init__.py`.
+Qualquer `range` que itere slots usa essas constantes — fonte única de verdade.
 
 ### normalize_decimal
 
-`utils/numbers.py` centraliza a conversão de formato numérico BR → EN. Usada nos repositories para cast de colunas monetárias:
+`utils/numbers.py` centraliza a conversão de formato numérico BR → EN. Usada nos repositories para cast de colunas
+monetárias:
 
 ```python
 df[col].astype(str).apply(normalize_decimal)  # "1.234,56" → "1234.56"
@@ -270,7 +281,7 @@ no contrato de erro que o backend já tem (`code`, `user_message`, `dev_message`
 sucesso no `204` e não precisa buscar nada de novo.
 
 | Situação | Status | Código |
-|---|---|---|
+| --- | --- | --- |
 | Enviado (ou já estava `Enviado`) | `204` | — |
 | Credencial da Meta não configurada | `503` | `MT01` |
 | Pedido não existe | `404` | `DS22` |
@@ -308,7 +319,8 @@ data do envio.
 **Onde mora:** tudo em `orders/subfeatures/conversion/` (o path já está embaixo de `orders`, e herda
 o `before_request` do pai), incluindo o client da Meta em `meta/`.
 
-**Credencial da Meta: lida do storage do app, não recebida por rota**. O backend roda dentro do app, então aproveita isso: o front grava a credencial ao
+**Credencial da Meta: lida do storage do app, não recebida por rota**. O backend roda dentro do app, então aproveita
+isso: o front grava a credencial ao
 importar o JSON de credenciais (bloco `maria_cacau.meta`, ver abaixo) e o backend lê do mesmo
 `core/storage` — sem mexer no `POST /auth`.
 
@@ -329,10 +341,11 @@ autenticar e salvar — a credencial do Google guardada continua idêntica ao ar
 
 Sem o bloco, o import não mexe na credencial da Meta já salva. Bloco `meta`
 sem `access_token` ou `dataset_id` → `AUTH002`, e nada é gravado. Remover as credenciais apaga
-também as chaves da Meta. O `sheet_id` **não** entra no bloco — o cadastro de planilhas é uma lista própria, com várias planilhas.
+também as chaves da Meta. O `sheet_id` **não** entra no bloco — o cadastro de planilhas é uma lista própria, com várias
+planilhas.
 
 | Chave (`StorageKey`, em `core/storage/_keys.py`) | Storage | Conteúdo |
-|---|---|---|
+| --- | --- | --- |
 | `META_ACCESS_TOKEN` (`meta-access-token`) | `SecurityStorage` | o token, texto puro |
 | `META_SETTINGS` (`meta-settings`) | `CacheStorage` (`~/.mariacacau`) | `{"dataset_id": "...", "test_event_code": null}` |
 
@@ -380,7 +393,8 @@ num `schemas/shared.schema.json` da própria feature.
 
 ### `GET /orders/<pedido>` e o objeto `Meta` — dado bruto, sem regra de negócio
 
-Ler um pedido específico é responsabilidade de `orders/`, não de `conversion/`. **Contrato idêntico ao de `GET /orders`** — o `Order` não muda;
+Ler um pedido específico é responsabilidade de `orders/`, não de `conversion/`. **Contrato idêntico ao de
+`GET /orders`** — o `Order` não muda;
 a mudança se resume a um objeto novo na resposta (`meta`, em **todas** as rotas de `orders/`) e um
 endpoint que sempre desce 1 order. `meta` (`Meta.status`/`Meta.sent_at`) é lido direto das
 colunas `Meta Status`/`Meta Dt Envio`, sem nenhuma interpretação, e montado no `OrderMapper` —
@@ -400,7 +414,8 @@ class OrderMapper:
 O mesmo pedido desce com JSON idêntico em `/orders` e em `/orders/<pedido>`. Mapper como classe
 com `@staticmethod` segue a exceção de [`code/conventions.md`](../code/conventions.md#utilitários-e-mappers).
 
-Essa rota **não** devolve diagnóstico de pré-validação; o front filtra o dado cru conforme o uso. Quem decide se o pedido pode ir para a Meta é só
+Essa rota **não** devolve diagnóstico de pré-validação; o front filtra o dado cru conforme o uso. Quem decide se o
+pedido pode ir para a Meta é só
 `orders/subfeatures/conversion/validation.py`, que lê essas mesmas colunas no momento do envio — o
 `GET` só expõe o dado cru, igual `orders/` já expõe qualquer outra coluna.
 
@@ -408,7 +423,8 @@ Essa rota **não** devolve diagnóstico de pré-validação; o front filtra o da
 
 `GET /orders` e `GET /orders/<pedido>` são o mesmo
 recurso (`Order`), com o mesmo contrato — só muda "lista" ou "um item". Padrão REST: mesmo
-route/service/repository, duas rotas. Com o mesmo route/service/repository, o contrato idêntico é garantia da estrutura, não disciplina.
+route/service/repository, duas rotas. Com o mesmo route/service/repository, o contrato idêntico é garantia da estrutura,
+não disciplina.
 
 ```python
 # orders/service.py
@@ -444,7 +460,7 @@ Vive em `data_source/_google_sheets.py`. Singleton exposto como `data_source: Fi
 **Métodos públicos (DataSourceProtocol):**
 
 | Método | Descrição |
-|---|---|
+| --- | --- |
 | `is_ready() -> bool` | True quando `_vm` está instanciado (credenciais + sheet setados) |
 | `set_credentials(credentials)` | Autentica com dict da service account; cria `_vm` se a planilha já estiver definida |
 | `clear_credentials()` | Limpa `_client` e `_vm` da memória; mantém `_sheet_id` |
@@ -513,7 +529,7 @@ o cabeçalho como carregado — o prewarm roda fora do lock.
 **chamadas**, não volume — então o que importa é quantas requisições cada ação faz:
 
 | Onde | Como | Por quê |
-|---|---|---|
+| --- | --- | --- |
 | `_SheetsViewModel.database` | A aba (`gspread.Worksheet`) é aberta uma vez e reaproveitada | Abrir custa 2 leituras de metadado (planilha + aba) e o objeto não mantém conexão, só o endereço. O `gspread` monta os ranges pelo **título** da aba, então qualquer `APIError` (ex.: aba renomeada) descarta o cache via `on_api_error()` no `handle_api` |
 | `_SheetsViewModel._rows` | Número de pedido normalizado → linha, preenchido ao achar a linha pela coluna `PEDIDO` | Evita reler a coluna inteira |
 | `fetch_by_order_number` | Com linha conhecida, lê só ela e confere a coluna `PEDIDO`; se não bate, volta para a busca pela coluna | Dado sempre atual (nada do pedido fica em cache, só a linha) e pega planilha reordenada |
@@ -523,7 +539,7 @@ O log `DATA_SOURCE_API` (`reads=`/`writes=` por request) conta as chamadas, envo
 `http_client.request` do `gspread` em `_usage.py` e registrando no `after_request` do `_server.py`:
 
 | Ação | Chamadas à API |
-|---|---|
+| --- | --- |
 | `GET /orders/<pedido>` | 2 leituras (1 se o pedido já foi buscado) |
 | `PUT /orders/<pedido>/conversion` | 2 leituras + 1 escrita |
 
@@ -532,7 +548,7 @@ Não há retry automático em `429`.
 **Erros de escrita** (`errors/_errors.py`):
 
 | Código | Erro | Quando |
-|---|---|---|
+| --- | --- | --- |
 | `DS19` | `SheetColumnNotFoundError` | O nome de uma coluna esperada (chave ou campo) não existe no header |
 | `DS20` | `SheetWriteError` | A chamada de escrita à API falhou por um motivo não coberto pelos erros de rede/quota |
 | `DS21` | `SheetFieldNotWritableError` | Algum campo de `fields` não está em `WRITABLE_COLS` |
@@ -563,18 +579,33 @@ diferentes.
 
 ## Decisões Arquiteturais
 
-- **Dependências:** o que o backend pode importar de fora está na tabela de [regras de dependência](../architecture/clean-architecture/overview.md#regras-de-dependência-entre-módulos)
+- **Dependências:** o que o backend pode importar de fora está na tabela de
+  [regras de dependência](../architecture/clean-architecture/overview.md#regras-de-dependência-entre-módulos)
 - **Local, sem serviço online:** [`0011`](../decisions/0011-backend-local.md)
-- **Feature-based, não layer-based:** organização por domínio (`features/orders/subfeatures/`) em vez de por responsabilidade técnica (`services/`, `repositories/`). Cada feature tem tudo que precisa dentro da sua pasta
-- **`subfeatures/` dentro de `orders/`:** `deliveries` e `payments` são projeções do mesmo domínio de pedidos — agrupados sob `orders/` com nível `subfeatures/` para deixar `orders/` livre para `shared/` e `schemas/`
-- **`shared/` em vez de `models/`:** nome comunica que os arquivos são compartilhados entre subfeatures. `models.py` + `mapper.py` em vez de `order.py` + `order_mapper.py` — contexto vem da pasta pai
-- **`backend/shared/` para o que é compartilhado entre features:** mesmo nome, um nível acima, pro mesmo motivo — não é acaso ter dois `shared/`, é o mesmo critério aplicado em duas escalas (dentro de uma feature, entre features). `Customer`/`Financial`/`Order`/etc. vivem em `backend/shared/models.py`, e `orders/shared/__init__.py` só re-exporta de lá
+- **Feature-based, não layer-based:** organização por domínio (`features/orders/subfeatures/`) em vez de por
+  responsabilidade técnica (`services/`, `repositories/`). Cada feature tem tudo que precisa dentro da sua pasta
+- **`subfeatures/` dentro de `orders/`:** `deliveries` e `payments` são projeções do mesmo domínio de pedidos —
+  agrupados sob `orders/` com nível `subfeatures/` para deixar `orders/` livre para `shared/` e `schemas/`
+- **`shared/` em vez de `models/`:** nome comunica que os arquivos são compartilhados entre subfeatures. `models.py` +
+  `mapper.py` em vez de `order.py` + `order_mapper.py` — contexto vem da pasta pai
+- **`backend/shared/` para o que é compartilhado entre features:** mesmo nome, um nível acima, pro mesmo motivo — não é
+  acaso ter dois `shared/`, é o mesmo critério aplicado em duas escalas (dentro de uma feature, entre features).
+  `Customer`/`Financial`/`Order`/etc. vivem em `backend/shared/models.py`, e `orders/shared/__init__.py` só re-exporta
+  de lá
 - **`set_credentials(raw_json)`:** recebe o JSON bruto, não o path do arquivo
 - **Roteamento Flask (Abordagem A):** `test_client()` in-process — ver [`routes-decision.md`](routes-decision.md)
-- **Retorno neutro, leitura e escrita:** `list[dict]` na busca por período, `dict | None` na busca por chave — agnóstico de fonte de dados nos dois sentidos. `update_order(number, fields)` fala em chave de domínio e nome de coluna, nunca em linha/coluna de planilha — ver ["Escrita — `update_order`"](#escrita--update_order)
-- **Contrato de erros em duas camadas:** `DataSourceError` carrega `code`, `user_message`, `dev_message` (agnóstico de transporte). `BackendError` em `backend/errors/` adiciona `http_status`. `_mapper.py` faz a tradução via tabela `{DataSourceError type → http_status}`. `@app.errorhandler(DataSourceError)` no `_server.py` captura tudo automaticamente.
+- **Retorno neutro, leitura e escrita:** `list[dict]` na busca por período, `dict | None` na busca por chave — agnóstico
+  de fonte de dados nos dois sentidos. `update_order(number, fields)` fala em chave de domínio e nome de coluna, nunca
+  em linha/coluna de planilha — ver ["Escrita — `update_order`"](#escrita--update_order)
+- **Contrato de erros em duas camadas:** `DataSourceError` carrega `code`, `user_message`, `dev_message` (agnóstico de
+  transporte). `BackendError` em `backend/errors/` adiciona `http_status`. `_mapper.py` faz a tradução via tabela
+  `{DataSourceError type → http_status}`. `@app.errorhandler(DataSourceError)` no `_server.py` captura tudo
+  automaticamente.
 - **Códigos de erro `DS01–DS22`:** prefixo `DS` para DataSource, numerados na ordem de declaração em `_errors.py`.
-- **Validação de coluna no data source, validação de valor na feature:** `WRITABLE_COLS` (quais campos podem ser escritos) é preocupação do data source, porque protege a planilha compartilhada de qualquer feature. O vocabulário aceito dentro de um campo (ex: os quatro valores de `Meta Status`) é regra de negócio de quem escreve, e mora na feature dona daquele domínio — nunca em `data_source/`.
+- **Validação de coluna no data source, validação de valor na feature:** `WRITABLE_COLS` (quais campos podem ser
+  escritos) é preocupação do data source, porque protege a planilha compartilhada de qualquer feature. O vocabulário
+  aceito dentro de um campo (ex: os quatro valores de `Meta Status`) é regra de negócio de quem escreve, e mora na
+  feature dona daquele domínio — nunca em `data_source/`.
 
 ---
 

@@ -7,7 +7,8 @@
 
 ## Abordagem A — Flask com `test_client()` — escolhida
 
-Usa o Flask real, mas sem `app.run()`. O roteamento é feito pelo próprio Flask via `test_client()`, que processa requests in-process (sem rede).
+Usa o Flask real, mas sem `app.run()`. O roteamento é feito pelo próprio Flask via `test_client()`, que processa
+requests in-process (sem rede).
 
 ### Route file
 
@@ -66,7 +67,7 @@ class BackendServer:
 ### O que entra com Flask
 
 | Item | Origem |
-|---|---|
+| --- | --- |
 | `Blueprint` | Flask — agrupa rotas por domínio |
 | `request.args` | Flask — proxy thread-local do contexto de request |
 | `jsonify()` | Flask — serializa dict para `application/json` |
@@ -75,13 +76,15 @@ class BackendServer:
 
 ### O que sai com Flask
 
-Dependência do Flask no projeto. Camada de conversão obrigatória: `flask.Response` → seu `HTTPResponse`. O `BackendServer` precisa do `test_client()` como intermediário — você não chama as funções de rota diretamente.
+Dependência do Flask no projeto. Camada de conversão obrigatória: `flask.Response` → seu `HTTPResponse`. O
+`BackendServer` precisa do `test_client()` como intermediário — você não chama as funções de rota diretamente.
 
 ---
 
 ## Abordagem B — Funções diretas + `match/case` (descartada)
 
-Sem dependência externa. As funções de rota recebem params explicitamente e retornam `HTTPResponse` diretamente. O `BackendServer` roteia com `match/case`.
+Sem dependência externa. As funções de rota recebem params explicitamente e retornam `HTTPResponse` diretamente. O
+`BackendServer` roteia com `match/case`.
 
 ### Route file
 
