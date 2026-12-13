@@ -8,3 +8,8 @@
 - A label `no-evidence` dispensa a EVD quando o PR não gera evidência própria: não há nada novo para
   mostrar, ou a própria CI já é a prova. Exemplos: PR de CI ou de docs, e demandas do design system em
   que o snapshot da CI já mostra que está tudo certo.
+- A evidência é produzida para o revisor, não por ele: imagens aprovadas antes, página da EVD depois. O
+  PR e a EVD são revisados separadamente; aprovar a EVD no Notion deixa o check verde em segundos.
+- Ligações: PR → EVD pelo link em **Evidências**; EVD → PR, coluna `PR` (URL), preenchida pelo próprio
+  `pre-merge` na primeira execução; coluna de relação `GitHub` só à mão (a API não grava); PR ↔ card pelo
+  `[KTK-<n>]` do título.

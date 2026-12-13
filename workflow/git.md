@@ -32,7 +32,7 @@ corrigidos no mesmo PR.
 | `KTK-<n>` | O card do board no Notion. Sempre presente |
 | `<Tipo>` | `Feature`, `Fix`, `CI`, `Docs` ou `Refactor` |
 | `<Área>` | Opcional, em Title Case (`Design System`). PR de CI costuma não ter |
-| `<texto>` | Em português, começando em minúscula, sem ponto final: o que o PR entrega |
+| `<texto>` | No idioma de PR do repositório, começando em minúscula, sem ponto final: o que o PR entrega |
 
 Exemplos: `[KTK-148] Feature - Design System: badge usa o DSDot`,
 `[KTK-137] Fix - Design System: ponto e cantos do badge`, `[KTK-143] CI - pre-merge com check de evidência`.
@@ -41,9 +41,16 @@ Exemplos: `[KTK-148] Feature - Design System: badge usa o DSDot`,
 este Docs), o título leva o tipo logo depois do card: `[KTK-<n>][MINOR] <Tipo> - ...`, com `MAJOR`,
 `MINOR`, `PATCH` ou `NONE`. O Maria-Cacau-App não usa.
 
+## Idioma do PR
+
+Título e corpo seguem o repositório: o idioma que o `CLAUDE.md` dele indica, ou, sem indicação, o da
+maioria dos últimos PRs mergeados. Hoje: Maria-Cacau-App, Maria-Cacau-Actions e este Docs em português;
+Maria-Cacau-AI em inglês.
+
 ## Corpo do PR
 
-O template `.github/pull_request_template.md` do repositório, preenchido, em português:
+O template `.github/pull_request_template.md` do repositório, preenchido; nunca um título vazio ou só o
+comentário `<!-- -->` de instrução:
 
 | Seção | Conteúdo |
 | --- | --- |
@@ -52,7 +59,8 @@ O template `.github/pull_request_template.md` do repositório, preenchido, em po
 | `Ajustes feitos` | Um item por mudança |
 | `Evidências` | O link da EVD (`[EVD-<n>](<link>)`), regra em [`evidence.md`](evidence.md) |
 
-`Como testar` e `Notas para o review` são opcionais: só com conteúdo real.
+`Como testar` e `Notas para o review` são opcionais: só com conteúdo real. Sem `closes` nem coluna de
+status na tabela.
 
 ## Labels
 
@@ -64,7 +72,8 @@ O template `.github/pull_request_template.md` do repositório, preenchido, em po
 | `CI` | `CI-CD` |
 
 Mais `design-system` quando a área é Design System, e `no-evidence` quando o PR não gera evidência
-(regra em [`evidence.md`](evidence.md)).
+(regra em [`evidence.md`](evidence.md)). PR de sync leva `gitflow-sync`. Label que não existe no
+repositório não é criada pela IA: avisar.
 
 ## PRs empilhados
 
