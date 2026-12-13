@@ -7,4 +7,4 @@ standards shared by the Maria Cacau repositories.
 - Markdown only, written in pt-BR (the one exception: these agent instructions in `CLAUDE.md` are in English)
 - Git flow, PR title, labels: follow the org `CONTRIBUTING.md` and the `git-flow` skill — PRs are
   `Docs` type with `documentation` + `no-evidence`
-- `docs-ci` must stay green: relative links and heading anchors are checked offline
+- The `Docs` job must stay green: relative links and heading anchors are checked offline
