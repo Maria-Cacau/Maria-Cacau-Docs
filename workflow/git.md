@@ -24,22 +24,22 @@ corrigidos no mesmo PR.
 ## Título do PR
 
 ```text
-[KTK-<n>] <Tipo> - <Área>: <texto>
+[KTK-<n>][<RELEASE>] <Tipo> - <Área>: <texto>
 ```
 
 | Parte | Regra |
 | --- | --- |
-| `KTK-<n>` | O card do board no Notion. Sempre presente |
+| `[KTK-<n>]` | Só quando o trabalho tem card no Notion |
+| `[<RELEASE>]` | Só quando o repositório tem CI de release (o `pre-merge.yml` passa `pr-title: true`): `MAJOR`, `MINOR`, `PATCH` ou `NONE`. O Maria-Cacau-App não usa |
 | `<Tipo>` | `Feature`, `Fix`, `CI`, `Docs` ou `Refactor` |
 | `<Área>` | Opcional, em Title Case (`Design System`). PR de CI costuma não ter |
 | `<texto>` | No idioma de PR do repositório, começando em minúscula, sem ponto final: o que o PR entrega |
 
-Exemplos: `[KTK-148] Feature - Design System: badge usa o DSDot`,
-`[KTK-137] Fix - Design System: ponto e cantos do badge`, `[KTK-143] CI - pre-merge com check de evidência`.
+Sem card e sem CI de release, fica só o padrão: `<Tipo> - <Área>: <texto>`.
 
-**Tipo de release:** só nos repositórios cujo `pre-merge.yml` passa `pr-title: true` (os módulos, como
-este Docs), o título leva o tipo logo depois do card: `[KTK-<n>][MINOR] <Tipo> - ...`, com `MAJOR`,
-`MINOR`, `PATCH` ou `NONE`. O Maria-Cacau-App não usa.
+Exemplos: `[KTK-148] Feature - Design System: badge usa o DSDot` (App, com card),
+`[KTK-208][MINOR] Docs - Workflow: fluxo de git` (módulo com release), `CI - pre-merge com check de evidência`
+(sem card).
 
 ## Idioma do PR
 
@@ -54,7 +54,7 @@ comentário `<!-- -->` de instrução:
 
 | Seção | Conteúdo |
 | --- | --- |
-| `Infos` | Tabela com o card (`KTK-<n>`), o mesmo do título |
+| `Infos` | Tabela com o card (`KTK-<n>`), o mesmo do título, quando houver |
 | `Overview` | 1 a 3 frases: o que muda e por quê |
 | `Ajustes feitos` | Um item por mudança |
 | `Evidências` | O link da EVD (`[EVD-<n>](<link>)`), regra em [`evidence.md`](evidence.md) |
@@ -86,7 +86,7 @@ comuns do git, um com base no outro; a funcionalidade de stacks do GitHub não �
 | A, a demanda | `feature/<nome>` (ou `fix/`, `refactor/`) | A base normal: `develop`, `epic/<nome>` ou `main` | O código e só os testes existentes que precisaram mudar |
 | B, os testes | `feature/<nome>-tests`, criada a partir de `feature/<nome>` | `feature/<nome>` | Os testes novos |
 
-- Os dois usam o mesmo card (KTK). O corpo do B cita o A.
+- Os dois usam o mesmo card (KTK), quando houver. O corpo do B cita o A.
 - **Ordem de merge:** os dois aprovados, o B entra no A (merge commit) e depois o A entra na base, com as
   regras normais. A base nunca recebe código sem os testes.
 - **Snapshots aceitos no A:** quando o A aceita referências alteradas (commit do bot), a branch do A é

@@ -20,9 +20,9 @@
   - workflow/**/*.md
 - id: flow-pr-title
   area: fluxo
-  question: Qual o formato do título de PR? Dê um exemplo para uma correção no Design System do card 200.
+  question: Qual o formato do título de PR no Maria-Cacau-App? Dê um exemplo para uma correção no Design System do card 200.
   expected:
-  - 'Formato [KTK-<n>] <Tipo> - <Área>: <texto>'
+  - 'Formato [KTK-<n>] <Tipo> - <Área>: <texto>, com o card só quando há card no Notion e sem tipo de release no App'
   - Texto em português, começando em minúscula, sem ponto final
   - 'Exemplo no formato [KTK-200] Fix - Design System: ...'
   sources:
