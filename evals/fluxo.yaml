@@ -22,8 +22,15 @@
   area: fluxo
   question: Qual o formato do título de PR no Maria-Cacau-App? Dê um exemplo para uma correção no Design System do card 200.
   expected:
-  - 'Formato [KTK-<n>] <Tipo> - <Área>: <texto>, com o card só quando há card no Notion e sem tipo de release no App'
+  - 'Formato [KTK-<n>] <Tipo>: <texto>, ou <Tipo> - <Área>: <texto> quando a área acrescenta algo, com o card só quando há card no Notion e sem tipo de release no App'
   - Texto em português, começando em minúscula, sem ponto final
   - 'Exemplo no formato [KTK-200] Fix - Design System: ...'
+  sources:
+  - workflow/**/*.md
+- id: flow-pr-title-ds-repo
+  area: fluxo
+  question: O PR no MC-DesignSystem cria o componente DSProgressBar, do card 239. Qual o título?
+  expected:
+  - '[KTK-239] Feature: DSProgressBar, sem a área Design System, porque o repositório já é o design system'
   sources:
   - workflow/**/*.md
