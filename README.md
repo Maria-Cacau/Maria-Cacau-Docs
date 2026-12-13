@@ -64,12 +64,15 @@ Convenções aplicadas em qualquer camada ou módulo, não específicas de uma a
 
 ## Validação
 
-| Workflow | O que confere |
+Um PR roda um workflow só, o `pr`, com estes jobs:
+
+| Job | O que confere |
 | --- | --- |
-| `docs-ci` | Links relativos e âncoras de título (lychee, offline) e markdownlint |
-| `pre-merge` | Título do PR com o card e o tipo de release; evidência dispensada pela label `no-evidence` |
-| `docs-eval` | Uma IA responde os casos de `evals/` lendo só este repo; informativo |
-| `workflow-audit` | Os próprios workflows |
+| `Verify` | Título do PR com o tipo de release (e o card, quando houver) e auditoria dos workflows |
+| `Docs` | Links relativos e âncoras de título (lychee, offline) e markdownlint |
+| `Eval` | Uma IA responde os casos de `evals/` lendo só este repo; informativo, não roda em rascunho |
+| `Evidence` | Dispensada pela label `no-evidence` |
+| `Result` | Verde só se todos passaram; é o único check obrigatório |
 
 ## Como contribuir
 
