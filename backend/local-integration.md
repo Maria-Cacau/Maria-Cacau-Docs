@@ -66,4 +66,5 @@ from maria_cacau.backend._server import BackendServer
 configure(LocalClient(backend=BackendServer()))
 ```
 
-O resto da aplicação não sabe que o backend roda in-process, porque só conhece `API`/`HTTPRequest`/`HTTPResponse`. A decisão está em [`0011`](../decisions/0011-backend-local.md).
+O resto da aplicação não sabe que o backend roda in-process, porque só conhece `API`/`HTTPRequest`/`HTTPResponse`. A
+decisão está em [`0011`](../decisions/0011-backend-local.md).

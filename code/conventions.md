@@ -8,7 +8,7 @@
 ## Decisões Fechadas — Resumo
 
 | Decisão | Resumo |
-|---|---|
+| --- | --- |
 | Arquitetura | Clean Arch + MVC + Signals |
 | Contratos de camada | ABC para base com comportamento, Protocol para contratos puros |
 | DTOs | `@dataclass` |
@@ -18,7 +18,8 @@
 | Docstrings e comentários | Ver [`language.md`](language.md) |
 | Idioma | Ver [`language.md`](language.md) |
 
-> Decisões específicas do Design System ficam na [Wiki do `MC-DesignSystem`](https://github.com/Maria-Cacau/MC-DesignSystem/wiki).
+> Decisões específicas do Design System ficam na
+> [Wiki do `MC-DesignSystem`](https://github.com/Maria-Cacau/MC-DesignSystem/wiki).
 
 ---
 
@@ -250,6 +251,8 @@ class NovoPedido:
 
 ## ErrorModel (`core/error/`)
 
-Os erros do backend (`BackendError`) e do data source (`DataSourceError`) seguem o mesmo contrato: `code`, `user_message`, `dev_message`. A camada de `presentation/` converte para popup sem saber a origem do erro.
+Os erros do backend (`BackendError`) e do data source (`DataSourceError`) seguem o mesmo contrato: `code`,
+`user_message`, `dev_message`. A camada de `presentation/` converte para popup sem saber a origem do erro.
 
-`ErrorModel` usa duck typing — `from_error(err)` aceita qualquer objeto com esses três campos, sem exigir herança (nem `DataSourceError` nem `BackendError` herdam de `ErrorModel`). Expõe `to_popup() → DSDialogModel`.
+`ErrorModel` usa duck typing — `from_error(err)` aceita qualquer objeto com esses três campos, sem exigir herança (nem
+`DataSourceError` nem `BackendError` herdam de `ErrorModel`). Expõe `to_popup() → DSDialogModel`.

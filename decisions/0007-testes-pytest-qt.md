@@ -8,7 +8,8 @@ Widgets Qt precisam de `QApplication` e de interação simulada, que o `unittest
 
 ## Decisão
 
-pytest + pytest-qt, por causa do `qtbot`. As regras de escrita dos testes vivem em [`code/testing.md`](../code/testing.md).
+pytest + pytest-qt, por causa do `qtbot`. As regras de escrita dos testes vivem em
+[`code/testing.md`](../code/testing.md).
 
 ## Consequências
 
