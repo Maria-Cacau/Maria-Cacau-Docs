@@ -1,0 +1,17 @@
+# Arquitetura do app. Casos do docs-eval: a IA responde só lendo este repositório.
+# `sources` são os docs que devem bastar; caso sem fonte existente é pulado.
+- id: arch-dependencies
+  area: arquitetura
+  question: O design_system pode importar algo de core ou features?
+  expected:
+  - Não; design_system só depende de assets
+  sources:
+  - architecture/**/*.md
+- id: arch-controller
+  area: arquitetura
+  question: O Controller é opcional numa tela simples?
+  expected:
+  - Não, o Controller é mandatório
+  - Sem ele a View vira um God Object
+  sources:
+  - architecture/**/*.md

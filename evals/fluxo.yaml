@@ -1,0 +1,28 @@
+# Git flow, PRs e evidência. Casos do docs-eval: a IA responde só lendo este repositório.
+# `sources` são os docs que devem bastar; caso sem fonte existente é pulado.
+- id: flow-stacked-base
+  area: fluxo
+  question: Num PR em pilha, qual é a branch e a base do PR com os testes, e em que ordem os PRs entram?
+  expected:
+  - A branch dos testes é feature/<x>-tests, criada a partir de feature/<x>
+  - A base do PR de testes é a branch da demanda (feature/<x>)
+  - Primeiro o PR de testes entra no PR da demanda, depois o da demanda entra na base normal
+  sources:
+  - workflow/**/*.md
+- id: flow-no-evidence
+  area: fluxo
+  question: Quando posso usar a label no-evidence num PR?
+  expected:
+  - Só em PRs do tipo CI ou Docs
+  - PRs de código precisam linkar uma EVD aprovada
+  sources:
+  - workflow/**/*.md
+- id: flow-pr-title
+  area: fluxo
+  question: Qual o formato do título de PR? Dê um exemplo para uma correção no Design System do card 200.
+  expected:
+  - 'Formato [KTK-<n>] <Tipo> - <Área>: <texto>'
+  - Texto em português, começando em minúscula, sem ponto final
+  - 'Exemplo no formato [KTK-200] Fix - Design System: ...'
+  sources:
+  - workflow/**/*.md

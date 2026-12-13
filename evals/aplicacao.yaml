@@ -1,0 +1,19 @@
+# Aplicar os padrões num trecho de código. Casos do docs-eval: a IA responde só lendo este repositório.
+# `sources` são os docs que devem bastar; caso sem fonte existente é pulado.
+- id: apply-review
+  area: aplicacao
+  question: |
+    Revise este trecho segundo os padrões e liste as violações:
+    ```python
+    # core/network/client.py  (só usado dentro de core/network)
+    from maria_cacau.core.network.observability import log  # mesmo pacote
+    class Helpers:
+        @staticmethod
+        def build_url(base, path): return base + path
+    ```
+  expected:
+  - O arquivo deveria se chamar _client.py por ser interno
+  - O import deveria ser relativo por ser do mesmo pacote
+  - A função utilitária deveria ser solta no módulo, não staticmethod numa classe
+  sources:
+  - code/**/*.md
