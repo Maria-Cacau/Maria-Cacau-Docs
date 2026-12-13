@@ -85,6 +85,13 @@ comuns do git, um com base no outro; a funcionalidade de stacks do GitHub não �
 - **Draft não evita CI:** os workflows rodam em todo `pull_request`, draft ou não.
 - Mudança pequena continua num PR só.
 
+## Sync entre branches
+
+PR que só puxa o que já entrou acima (`main` → `develop`, `develop` → `epic/<nome>`): o head é a própria
+branch de cima, sem card, título `Sync - <head> → <base>: <o que traz>`, labels `gitflow-sync` e
+`no-evidence`. Entra com merge commit (nunca squash), para as duas branches manterem o histórico comum e
+o próximo sync mostrar só commits novos.
+
 ## Merge
 
 - Só com todos os checks verdes e a aprovação do PR.
