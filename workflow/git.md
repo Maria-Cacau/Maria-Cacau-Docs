@@ -120,4 +120,13 @@ o próximo sync mostrar só commits novos.
 ## Merge
 
 - Só com todos os checks verdes e a aprovação do PR.
-- Merge commit (`--merge`). Depois do merge, o card vai para **Concluída**.
+- Depois do merge, o card vai para **Concluída**.
+
+O método depende da base:
+
+| Base | Método | Por quê |
+| --- | --- | --- |
+| `main` | **Squash** | Um commit por entrega, com o título do PR; a release lê o tipo nesse título |
+| `develop`, `epic/<nome>` ou a branch de outro PR | Merge commit | As branches continuam abertas e precisam do histórico em comum |
+
+A configuração do repositório vence: quando ele não aceita o método da tabela, vale o que ele aceita.
