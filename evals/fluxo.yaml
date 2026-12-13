@@ -2,8 +2,9 @@
 # `sources` são os docs que devem bastar; caso sem fonte existente é pulado.
 - id: flow-stacked-base
   area: fluxo
-  question: Num PR em pilha, qual é a branch e a base do PR com os testes, e em que ordem os PRs entram?
+  question: Os testes novos deixaram o diff do PR grande. Como divido a entrega, qual a branch e a base do PR com os testes, e em que ordem os PRs entram?
   expected:
+  - Dois PRs comuns, um da demanda e um só com os testes, sem a funcionalidade de stacks do GitHub
   - A branch dos testes é feature/<x>-tests, criada a partir de feature/<x>
   - A base do PR de testes é a branch da demanda (feature/<x>)
   - Primeiro o PR de testes entra no PR da demanda, depois o da demanda entra na base normal
@@ -13,15 +14,15 @@
   area: fluxo
   question: Quando posso usar a label no-evidence num PR?
   expected:
-  - Só em PRs do tipo CI ou Docs
+  - Quando o PR não gera evidência própria, porque não há nada novo para mostrar ou a CI já é a prova (ex. CI, docs, snapshot do design system)
   - PRs de código precisam linkar uma EVD aprovada
   sources:
   - workflow/**/*.md
 - id: flow-pr-title
   area: fluxo
-  question: Qual o formato do título de PR? Dê um exemplo para uma correção no Design System do card 200.
+  question: Qual o formato do título de PR no Maria-Cacau-App? Dê um exemplo para uma correção no Design System do card 200.
   expected:
-  - 'Formato [KTK-<n>] <Tipo> - <Área>: <texto>'
+  - 'Formato [KTK-<n>] <Tipo> - <Área>: <texto>, com o card só quando há card no Notion e sem tipo de release no App'
   - Texto em português, começando em minúscula, sem ponto final
   - 'Exemplo no formato [KTK-200] Fix - Design System: ...'
   sources:
