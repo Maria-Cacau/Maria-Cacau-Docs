@@ -1,0 +1,11 @@
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        actions/*: ref-pin
+        Kings-Platform/*: ref-pin
+        Maria-Cacau/*: ref-pin
+        "*": hash-pin
+  # actionlint rejeita a sintaxe `$/`, então workflows do próprio repo mantêm o `./`.
+  self-repository:
+    disable: true
