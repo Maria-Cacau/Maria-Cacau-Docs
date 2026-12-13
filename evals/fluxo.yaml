@@ -34,3 +34,20 @@
   - '[KTK-239] Feature: DSProgressBar, sem a área Design System, porque o repositório já é o design system'
   sources:
   - workflow/**/*.md
+- id: flow-epic-before-after
+  area: fluxo
+  question: Terminei um épico que troca telas do app. Como mostro o antes e depois no Notion?
+  expected:
+  - Um subtítulo que abre e fecha por tela, com duas colunas, antes na primeira e depois na segunda
+  - Imagens separadas, com legenda, nunca as duas versões na mesma imagem
+  - As duas versões capturadas rodando, com os mesmos dados fictícios e a mesma janela
+  - O mesmo formato vale para a página do épico e para a EVD
+  sources:
+  - workflow/**/*.md
+- id: flow-epic-pr
+  area: fluxo
+  question: Como monto os Ajustes feitos do PR que leva a branch de um épico para a base?
+  expected:
+  - Um tópico por área, com um subtópico por PR que entrou na branch
+  sources:
+  - workflow/**/*.md
