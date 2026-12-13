@@ -5,4 +5,6 @@
 - Todo PR de código tem uma EVD **aprovada**, ligada ao card (KTK) e ao PR; o link dela vai na
   seção **Evidências** do PR.
 - O check `pre-merge` espera a EVD aprovada.
-- PR só de docs, CI ou testes leva a label `no-evidence` e dispensa a EVD.
+- A label `no-evidence` dispensa a EVD quando o PR não gera evidência própria: não há nada novo para
+  mostrar, ou a própria CI já é a prova. Exemplos: PR de CI ou de docs, e demandas do design system em
+  que o snapshot da CI já mostra que está tudo certo.
