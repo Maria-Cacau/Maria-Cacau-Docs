@@ -87,7 +87,7 @@ cada arquivo para saber se é seguro importar direto.
 não é motivo: quem só instancia pode passar pelo `__init__.py` do pacote, então isso não força o
 módulo a ficar sem `_`.
 
-```
+```text
 core/network/
 ├── __init__.py
 ├── _client.py
@@ -105,7 +105,7 @@ partir de `from maria_cacau.core.network.api import API` — import direto, não
 herança não passa pelo `__init__.py`. Já `core/storage/` **não tem esse caso**: nada de fora herda
 de `SecurityStorage`, só instancia — então todo o pacote fica com `_`, `security.py` incluído:
 
-```
+```text
 core/storage/
 ├── __init__.py
 ├── _cache.py
