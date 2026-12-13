@@ -8,7 +8,7 @@
   - Docstrings e comentários em português
   - Commits em inglês e PRs em português
   sources:
-  - padroes/**/*.md
+  - code/**/*.md
 - id: code-private-module
   area: padroes
   question: Quando um arquivo de módulo deve ter o prefixo _ no nome?
@@ -18,7 +18,7 @@
     base herdada de fora
   - Só instanciar não é motivo para ficar sem _
   sources:
-  - padroes/**/*.md
+  - code/**/*.md
 - id: code-imports
   area: padroes
   question: Devo usar import relativo ou absoluto dentro do mesmo pacote?
@@ -26,4 +26,4 @@
   - Relativo dentro do mesmo pacote
   - Absoluto só para cruzar pacotes bem diferentes
   sources:
-  - padroes/**/*.md
+  - code/**/*.md

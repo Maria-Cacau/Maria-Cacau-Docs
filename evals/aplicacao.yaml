@@ -16,4 +16,4 @@
   - O import deveria ser relativo por ser do mesmo pacote
   - A função utilitária deveria ser solta no módulo, não staticmethod numa classe
   sources:
-  - padroes/**/*.md
+  - code/**/*.md

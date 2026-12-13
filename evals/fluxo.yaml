@@ -8,7 +8,7 @@
   - A base do PR de testes é a branch da demanda (feature/<x>)
   - Primeiro o PR de testes entra no PR da demanda, depois o da demanda entra na base normal
   sources:
-  - fluxo/**/*.md
+  - workflow/**/*.md
 - id: flow-no-evidence
   area: fluxo
   question: Quando posso usar a label no-evidence num PR?
@@ -16,7 +16,7 @@
   - Só em PRs do tipo CI ou Docs
   - PRs de código precisam linkar uma EVD aprovada
   sources:
-  - fluxo/**/*.md
+  - workflow/**/*.md
 - id: flow-pr-title
   area: fluxo
   question: Qual o formato do título de PR? Dê um exemplo para uma correção no Design System do card 200.
@@ -25,4 +25,4 @@
   - Texto em português, começando em minúscula, sem ponto final
   - 'Exemplo no formato [KTK-200] Fix - Design System: ...'
   sources:
-  - fluxo/**/*.md
+  - workflow/**/*.md

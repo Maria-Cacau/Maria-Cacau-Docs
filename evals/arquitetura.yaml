@@ -6,7 +6,7 @@
   expected:
   - Não; design_system só depende de assets
   sources:
-  - arquitetura/**/*.md
+  - architecture/**/*.md
 - id: arch-controller
   area: arquitetura
   question: O Controller é opcional numa tela simples?
@@ -14,4 +14,4 @@
   - Não, o Controller é mandatório
   - Sem ele a View vira um God Object
   sources:
-  - arquitetura/**/*.md
+  - architecture/**/*.md
