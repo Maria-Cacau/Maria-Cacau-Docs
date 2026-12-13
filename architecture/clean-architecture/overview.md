@@ -80,7 +80,7 @@ O Controller é **mandatório** — sem ele, o View vira um God Object.
 
 ## Estrutura de Pastas por Feature
 
-```
+```text
 feature/
 ├── domain/          # models.py · use_case.py · signals.py · events.py
 ├── data/            # apis.py · mapper.py · repository.py  ← só se tiver chamada de rede
@@ -88,6 +88,7 @@ feature/
 ```
 
 **Regras rápidas:**
+
 - `domain/` é o centro — as outras camadas importam daqui, nunca uma da outra
 - `data/` só existe se a feature faz chamada ao backend; features locais não têm essa camada
 - `view.py` expõe `pyqtSignal` com nome de domínio e uma `@property view_title -> str`
@@ -98,12 +99,14 @@ feature/
 - Models de domínio têm sufixo `Model` (ex: `SheetModel`) para distinguir no uso
 
 **Views com sub-views:**
+
 - Quando uma feature tem mais de uma view (ex: menu + dialog), criar `presentation/view/` como pasta
 - Cada view é um arquivo separado dentro de `view/`
 - O controller instancia e gerencia as duas views
 - Padrão interno de cada view: `_setup_ui() → _setup_components() + _setup_layout()`
 
 **Features vs Sub-features:**
+
 - Features independentes do fluxo de `home/` vivem em `features/<nome>/` (ex: `features/auth/`, `features/sheets/`)
 - Sub-features da janela principal vivem em `features/home/sub_features/<nome>/`
 - Código reaproveitado por mais de uma feature vive em `features/_shared/` (ex: `ErrorMapper`, que converte o corpo de erro do backend em `ErrorModel`). Só entra ali quando existe mais de um consumidor de verdade — model de uma feature só fica na feature

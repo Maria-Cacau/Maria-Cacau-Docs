@@ -22,7 +22,7 @@ A credencial do Google chega pronta via `/auth`; a da Meta é lida do `core/stor
 
 ## Arquitetura — Camadas
 
-```
+```text
 Feature (use_case)
     │
     │  API call via LocalClient
@@ -48,6 +48,7 @@ Feature (use_case)
 ```
 
 **Regras de cada camada:**
+
 - **Route:** zero lógica. Valida conexão via `before_request`, chama service, chama mapper, devolve `jsonify`.
 - **Service:** recebe DataFrame (ou dict, na leitura por chave), aplica regras de negócio, monta objetos de domínio.
 - **Mapper:** transforma resultado do service em dict JSON-ready (`dataclasses.asdict`). Fica no mesmo arquivo do service.
@@ -58,7 +59,7 @@ Feature (use_case)
 
 ## Estrutura de Arquivos
 
-```
+```text
 maria_cacau/backend/
 ├── __init__.py
 ├── _server.py                      # BackendServer — Flask app + blueprints + execute()
@@ -211,6 +212,7 @@ nível, então a ordem de registro dos blueprints não importa aqui.
 ### Repository por subfeature
 
 Cada subfeature tem seu próprio repository. O repository é o único lugar que:
+
 - Chama o data source
 - Converte `list[dict]` → `DataFrame`
 - Faz cast numérico das colunas **do seu domínio**
@@ -368,6 +370,7 @@ obrigatório.
 ### Estrutura de contratos por subfeature
 
 Cada subfeature tem uma pasta `response/` com:
+
 - `schema.json` — contrato JSON Schema da response
 - `example.json` — exemplo de payload real
 

@@ -9,6 +9,7 @@
 ## Princípio central
 
 A lib cuida **só do transporte**. Quem consome decide:
+
 - O modelo de resposta (dataclass, Pydantic, dict — não importa para a lib)
 - A semântica de negócio
 - O mapeamento para erros de domínio
@@ -17,7 +18,7 @@ A lib cuida **só do transporte**. Quem consome decide:
 
 ## Estrutura de arquivos
 
-```
+```text
 maria_cacau/
 └── core/
     └── network/
@@ -253,6 +254,7 @@ from .api import API
 ```
 
 Consumer importa assim:
+
 ```python
 from maria_cacau.core.network import API, HTTPMethod, configure, LocalClient
 ```
