@@ -1,6 +1,5 @@
 {
-  // Padrão da casa: tabelas |---|---|, linhas longas (tabelas e links) e templates que começam em ##.
-  "MD013": false,
-  "MD041": false,
-  "MD060": false
+  "MD013": { "line_length": 120, "tables": false, "code_blocks": false },
+  "MD024": { "siblings_only": true },
+  "MD060": { "style": "compact" }
 }

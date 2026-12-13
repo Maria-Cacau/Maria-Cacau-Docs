@@ -1,7 +1,8 @@
+<!-- markdownlint-disable-file MD041 -->
 ## Infos
 
 | Tipo | Link |
-|---|---|
+| --- | --- |
 | Card | [KTK-xx](<link do card no Notion>) |
 
 ## Overview

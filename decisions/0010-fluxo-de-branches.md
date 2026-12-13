@@ -8,7 +8,9 @@ Versões MAJOR juntam vários PRs que precisam ser revisados um a um sem poluir 
 
 ## Decisão
 
-Trabalho MAJOR vive numa `epic/<nome>`; PRs para a épica entram com merge commit e PRs para a `main` entram só com squash. O fluxo completo está no [`CONTRIBUTING.md` da organização](https://github.com/Maria-Cacau/.github/blob/main/.github/CONTRIBUTING.md).
+Trabalho MAJOR vive numa `epic/<nome>`; PRs para a épica entram com merge commit e PRs para a `main` entram só com
+squash. O fluxo completo está no
+[`CONTRIBUTING.md` da organização](https://github.com/Maria-Cacau/.github/blob/main/.github/CONTRIBUTING.md).
 
 ## Consequências
 
