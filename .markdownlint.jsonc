@@ -1,4 +1,6 @@
 {
-  // Tabelas no formato |---|---| são o padrão da casa.
+  // Padrão da casa: tabelas |---|---|, linhas longas (tabelas e links) e templates que começam em ##.
+  "MD013": false,
+  "MD041": false,
   "MD060": false
 }
