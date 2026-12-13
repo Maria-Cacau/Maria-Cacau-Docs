@@ -13,6 +13,7 @@ corrigidos no mesmo PR.
 | `epic/<nome>` | Uma frente maior de trabalho (ex.: `epic/design-system`) | `develop` | `develop` |
 | `feature/<nome>` | Comportamento novo | A base para onde volta (`develop` ou `epic/<nome>`) | Essa base |
 | `fix/<nome>` | Correção | Igual à feature | Essa base |
+| `test/<nome>` | Só testes | Igual à feature, ou a branch de trabalho que ela testa | Essa base |
 | `refactor/<nome>`, `docs/<nome>` | Sem mudança de comportamento / só docs | Igual à feature | Essa base |
 | `ci/<nome>` | Workflows, CI, configuração do repo | `main` | `main` |
 | `release/X.Y.Z` | Aberta pelo workflow de release | — | `main` |
@@ -31,7 +32,7 @@ corrigidos no mesmo PR.
 | --- | --- |
 | `[KTK-<n>]` | Só quando o trabalho tem card no Notion |
 | `[<RELEASE>]` | Só quando o repositório tem CI de release (o `pre-merge.yml` passa `pr-title: true`): `MAJOR`, `MINOR`, `PATCH` ou `NONE`. O Maria-Cacau-App não usa |
-| `<Tipo>` | `Feature`, `Fix`, `CI`, `Docs` ou `Refactor` |
+| `<Tipo>` | `Feature`, `Fix`, `Test`, `CI`, `Docs` ou `Refactor` |
 | `<Área>` | Opcional, em Title Case (`Design System`). PR de CI costuma não ter |
 | `<texto>` | No idioma de PR do repositório, começando em minúscula, sem ponto final: o que o PR entrega |
 
@@ -68,12 +69,25 @@ status na tabela.
 | --- | --- |
 | `Feature`, `Refactor` | `enhancement` |
 | `Fix` | `bug` |
+| `Test` | `tests`, o tipo do teste e `no-evidence` |
 | `Docs` | `documentation` |
 | `CI` | `CI-CD` |
 
 Mais `design-system` quando a área é Design System, e `no-evidence` quando o PR não gera evidência
 (regra em [`evidence.md`](evidence.md)). PR de sync leva `gitflow-sync`. Label que não existe no
 repositório não é criada pela IA: avisar.
+
+Tipo do teste:
+
+| Label | Quando |
+| --- | --- |
+| `tests:automation` | Testes automatizados de tela, um por cenário aprovado |
+| `tests:smoke` | O app abre e funciona no básico |
+| `tests:unit` | Testes unitários |
+
+`Test` é o PR que só mexe em teste, com no máximo o mínimo no código para o teste funcionar (um
+identificador, por exemplo). Código novo com o teste junto continua `Feature` ou `Fix`, sem label de
+teste. Snapshots do design system seguem as labels deles (`snapshots:accept`, `snapshots:all`).
 
 ## PRs empilhados
 
@@ -84,7 +98,7 @@ comuns do git, um com base no outro; a funcionalidade de stacks do GitHub não �
 | PR | Branch | Base | Conteúdo |
 | --- | --- | --- | --- |
 | A, a demanda | `feature/<nome>` (ou `fix/`, `refactor/`) | A base normal: `develop`, `epic/<nome>` ou `main` | O código e só os testes existentes que precisaram mudar |
-| B, os testes | `feature/<nome>-tests`, criada a partir de `feature/<nome>` | `feature/<nome>` | Os testes novos |
+| B, os testes (tipo `Test`) | `feature/<nome>-tests`, criada a partir de `feature/<nome>` | `feature/<nome>` | Os testes novos |
 
 - Os dois usam o mesmo card (KTK), quando houver. O corpo do B cita o A.
 - **Ordem de merge:** os dois aprovados, o B entra no A (merge commit) e depois o A entra na base, com as
@@ -92,6 +106,8 @@ comuns do git, um com base no outro; a funcionalidade de stacks do GitHub não �
 - **Snapshots aceitos no A:** quando o A aceita referências alteradas (commit do bot), a branch do A é
   mergeada no B antes do merge do B; senão o check de snapshot do B fica vermelho.
 - **Draft não evita CI:** os workflows rodam em todo `pull_request`, draft ou não.
+- **PR só de testes sobre outro PR de testes:** `test/<nome>` pode ter como base qualquer branch de
+  trabalho. A ordem de merge é a da pilha, de baixo para cima.
 - Mudança pequena continua num PR só.
 
 ## Sync entre branches
