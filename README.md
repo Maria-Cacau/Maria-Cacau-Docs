@@ -64,7 +64,7 @@ Convenções aplicadas em qualquer camada ou módulo, não específicas de uma a
 
 ## Validação
 
-Um PR roda um workflow só, o `pr`, com estes jobs:
+Um PR pronto para review roda um workflow só, o `pr`, com estes jobs (em draft nada roda):
 
 | Job | O que confere |
 | --- | --- |
