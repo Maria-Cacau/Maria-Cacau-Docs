@@ -122,7 +122,8 @@ o próximo sync mostrar só commits novos.
 ## Merge
 
 - Só com todos os checks verdes e a aprovação do PR.
-- Depois do merge, o card vai para **Concluída**.
+- Depois do merge, o card é fechado pela regra do board do Kings, que vale para todos os projetos: ela fica no
+  perfil do board (`KINGS_BOARD`), não aqui. O card de um PR de entrega vai para o status de entregue.
 
 O método depende da base:
 
