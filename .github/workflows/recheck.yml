@@ -10,6 +10,8 @@ permissions: {}
 
 jobs:
   recheck:
+    # A draft has no run of pr.yml to re-run.
+    if: ${{ github.event.pull_request.draft != true }}
     permissions:
       actions: write
       pull-requests: read

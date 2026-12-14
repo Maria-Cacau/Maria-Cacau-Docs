@@ -8,6 +8,8 @@ permissions: {}
 
 jobs:
   pipeline:
+    # Nothing starts on a draft: marking the PR ready for review starts the run, and so does doing it again.
+    if: ${{ github.event.pull_request.draft != true }}
     permissions:
       actions: write
       contents: read
