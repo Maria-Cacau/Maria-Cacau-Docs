@@ -13,3 +13,25 @@
 - Ligações: PR → EVD pelo link em **Evidências**; EVD → PR, coluna `PR` (URL), preenchida pelo próprio
   `Evidence` na primeira execução; coluna de relação `GitHub` só à mão (a API não grava); PR ↔ card pelo
   `[KTK-<n>]` do título.
+
+## O que vale como evidência
+
+- A evidência mostra o comportamento validado: imagem ou GIF do app ou do componente rodando. Tabela ou texto
+  que só conta o resultado não vale, nem "conferido nos testes".
+- Correção sem mudança visual também é mostrada rodando: o mesmo fluxo antes e depois, até o ponto em que a
+  diferença aparece.
+- A imagem é a captura como saiu, sem retoque.
+
+## Antes e depois
+
+Para entrega que troca telas ou componentes. O formato é o mesmo na EVD e na página do [épico](epic.md):
+
+- Um subtítulo que abre e fecha por tela; no design system, por componente.
+- Dentro dele, uma frase com o que melhora e duas colunas: **Antes** na primeira e **Depois** na segunda, cada
+  uma com a versão no topo.
+- Imagens separadas, uma abaixo da outra na coluna, cada uma com legenda. Nunca as duas versões na mesma imagem.
+
+Como capturar:
+
+- As duas versões rodando, a da base e a da branch, com a mesma janela, as mesmas datas e os mesmos dados.
+- Só dados fictícios: sem a planilha real, sem o chaveiro do sistema e sem rede.

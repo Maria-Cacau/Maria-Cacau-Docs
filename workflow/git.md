@@ -62,6 +62,8 @@ comentário `<!-- -->` de instrução:
 | `Ajustes feitos` | Um item por mudança |
 | `Evidências` | O link da EVD (`[EVD-<n>](<link>)`), regra em [`evidence.md`](evidence.md) |
 
+O PR que leva um épico para a base tem regras próprias, em [`epic.md`](epic.md#pr-do-épico).
+
 `Como testar` e `Notas para o review` são opcionais: só com conteúdo real. Sem `closes` nem coluna de
 status na tabela.
 

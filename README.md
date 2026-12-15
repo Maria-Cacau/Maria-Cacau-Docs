@@ -48,7 +48,8 @@ Convenções aplicadas em qualquer camada ou módulo, não específicas de uma a
 | Documento | O que fecha |
 | --- | --- |
 | [`workflow/README.md`](workflow/README.md) | Onde vive cada regra de git flow, PR e labels |
-| [`evidence.md`](workflow/evidence.md) | Evidência (EVD) de PR de código |
+| [`epic.md`](workflow/epic.md) | Como descrever um épico no Notion e o PR dele |
+| [`evidence.md`](workflow/evidence.md) | Evidência (EVD) de PR de código, e o formato do antes e depois |
 
 ### Decisões
 
