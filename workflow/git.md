@@ -32,7 +32,7 @@ corrigidos no mesmo PR.
 | Parte | Regra |
 | --- | --- |
 | `[KTK-<n>]` | Só quando o trabalho tem card no Notion |
-| `[<RELEASE>]` | Só quando o repositório tem CI de release (o `pre-merge.yml` passa `pr-title: true`): `MAJOR`, `MINOR`, `PATCH` ou `NONE`. A label `no-version` no PR dispensa. O Maria-Cacau-App não usa |
+| `[<RELEASE>]` | Só quando o repositório tem CI de release (o `pr.yml` ou o `pre-merge.yml` passa `pr-title: true`): `MAJOR`, `MINOR`, `PATCH` ou `NONE`. A label `no-version` no PR dispensa. O Maria-Cacau-App não usa |
 | `<Tipo>` | `Feature`, `Fix`, `Test`, `CI`, `Docs` ou `Refactor` |
 | `<Área>` | Só quando diz algo que o repositório não diz, em Title Case. No App, `Design System` ajuda; no MC-DesignSystem, repete o repo e fica de fora |
 | `<texto>` | No idioma de PR do repositório, curto e direto, sem ponto final: o que o PR entrega. Começa em minúscula, menos quando é um nome do código. PR que cria uma peça leva só o nome dela (`DSProgressBar`); os detalhes ficam no Overview |
@@ -109,7 +109,8 @@ comuns do git, um com base no outro; a funcionalidade de stacks do GitHub não �
   regras normais. A base nunca recebe código sem os testes.
 - **Snapshots aceitos no A:** quando o A aceita referências alteradas (commit do bot), a branch do A é
   mergeada no B antes do merge do B; senão o check de snapshot do B fica vermelho.
-- **Draft não evita CI:** os workflows rodam em todo `pull_request`, draft ou não.
+- **Draft não roda CI:** os workflows automáticos só rodam em PR pronto para review. Passar de draft para ready
+  inicia a execução, e fazer isso de novo é o jeito de rodar o pipeline outra vez.
 - **PR só de testes sobre outro PR de testes:** `test/<nome>` pode ter como base qualquer branch de
   trabalho. A ordem de merge é a da pilha, de baixo para cima.
 - Mudança pequena continua num PR só.
@@ -124,7 +125,8 @@ o próximo sync mostrar só commits novos.
 ## Merge
 
 - Só com todos os checks verdes e a aprovação do PR.
-- Depois do merge, o card vai para **Concluída**.
+- Depois do merge, o card é fechado pela regra do board do Kings, que vale para todos os projetos: ela fica no
+  perfil do board (`KINGS_BOARD`), não aqui. O card de um PR de entrega vai para o status de entregue.
 
 O método depende da base:
 

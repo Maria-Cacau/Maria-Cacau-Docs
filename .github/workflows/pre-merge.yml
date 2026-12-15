@@ -1,19 +1,18 @@
 name: pre-merge
 
+# Not a PR workflow anymore (that is pr.yml): the webhook of the evidence database dispatches this
+# file by name, and it re-runs only the Evidence job of the open PRs whose verdict changed.
 on:
-  pull_request:
-    types: [opened, edited, synchronize, reopened, labeled, unlabeled, ready_for_review, converted_to_draft]
   workflow_dispatch:
 
-permissions:
-  actions: write
-  pull-requests: read
-  contents: read
+permissions: {}
 
 jobs:
-  pre-merge:
-    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/pre-merge.yml@v2
-    with:
-      pr-title: true
+  evidence:
+    permissions:
+      actions: write
+      pull-requests: read
+      contents: read
+    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/evidence-sweep.yml@v2
     secrets:
       notion-token: ${{ secrets.NOTION_EVIDENCE_TOKEN }}
