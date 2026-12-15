@@ -1,4 +1,4 @@
-name: ci-batch
+name: ci-self-update
 
 # A PR that only touches .github/ is merged by the bot once
 # `pipeline / Result` is green; the workflow_run trigger re-runs it when the pipeline finishes.
@@ -13,9 +13,9 @@ on:
 permissions: {}
 
 jobs:
-  ci-batch:
+  ci-self-update:
     permissions:
       pull-requests: read
-    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/ci-batch.yml@v3
+    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/ci-self-update.yml@v3
     secrets:
       actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
