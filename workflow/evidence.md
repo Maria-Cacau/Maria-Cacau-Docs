@@ -11,8 +11,8 @@
 - A evidência é produzida para o revisor, não por ele: a IA confere cada imagem e publica a EVD direto, sem
   prévia. O PR e a EVD são revisados separadamente; aprovar a EVD no Notion deixa o check verde em segundos.
 - Ligações: PR → EVD pelo link em **Evidências**; EVD → PR, coluna `PR` (URL), preenchida pelo próprio
-  `Evidence` na primeira execução; coluna de relação `GitHub` só à mão (a API não grava); PR ↔ card pelo
-  `[KTK-<n>]` do título.
+  `Evidence` na primeira execução; a coluna de relação `GitHub` também, quando o PR já está na tabela
+  sincronizada do GitHub (senão só a URL é gravada); PR ↔ card pelo `[KTK-<n>]` do título.
 
 ## O que vale como evidência
 
