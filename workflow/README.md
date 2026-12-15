@@ -8,4 +8,5 @@ Como o trabalho entra nos repositórios da Maria Cacau. Cada regra tem um único
 | Planejamento: etapas, quem resolve, card pronto | [`planning.md`](planning.md) |
 | Épico: página no Notion e PR dele | [`epic.md`](epic.md) |
 | Evidência de PR, antes e depois | [`evidence.md`](evidence.md) |
+| Checklist de todo repositório novo: configurações, rulesets, workflows, bots, labels | [`novo-repositorio.md`](novo-repositorio.md) |
 | Decisão sobre branches de épica | [`0010`](../decisions/0010-fluxo-de-branches.md) |
