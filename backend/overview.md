@@ -606,6 +606,10 @@ diferentes.
   escritos) é preocupação do data source, porque protege a planilha compartilhada de qualquer feature. O vocabulário
   aceito dentro de um campo (ex: os quatro valores de `Meta Status`) é regra de negócio de quem escreve, e mora na
   feature dona daquele domínio — nunca em `data_source/`.
+- **A janela de 7 dias, os textos de status da Meta e o fuso (`America/Sao_Paulo`) existem nos dois lados:** o app
+  (`meta_conversion/domain/`) os usa para mostrar o aviso antes do envio, o backend (`conversion/validation.py`,
+  `utils/dates.py`) para recusar. A separação app/backend impede importar de um lado para o outro; por isso, mudar
+  uma dessas regras exige mudar as duas
 
 ---
 

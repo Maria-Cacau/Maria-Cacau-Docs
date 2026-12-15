@@ -9,18 +9,20 @@
 ## Contexto do Projeto
 
 App desktop PyQt6 + Python para a loja Maria Cacau. Lê dados de uma planilha Google Sheets e
-exibe resumos operacionais (entregas do dia, produtos por período, validação de CPF, etc.). O
-acesso à planilha passa por um backend local que roda in-process — ver
+exibe resumos operacionais (produtos por período, entregas do dia) e envia a conversão de um pedido
+para a Meta. O acesso à planilha passa por um backend local que roda in-process — ver
 [`backend/overview.md`](../../backend/overview.md) e
 [`0011`](../../decisions/0011-backend-local.md).
 
-**Tech stack:** Python 3.13 · PyQt6 · pandas · matplotlib + seaborn (gráficos) · gspread + google-auth
-(Google Sheets) · Nuitka (empacotamento, gera `.exe`/`.app`) · direnv + venv (ambiente).
+**Tech stack:** Python 3.13 · PyQt6 · pandas · gspread + google-auth (Google Sheets) · Nuitka
+(empacotamento, gera o instalador do Windows) · direnv + venv (ambiente). Os componentes visuais vêm do pacote
+`mc_designsystem` (repositório `MC-DesignSystem`), não de uma pasta do app.
 
-**Telas do app:** Produtos (`summary`), Entregas (`delivery`), Verificar CPF (`cpf_validation`) e
-Enviar conversão para a Meta (`meta_conversion`, menu Funcionalidades).
+**Telas do app:** uma sidebar leva a Produtos (`summary`), Entregas (`delivery`), Meta (`meta_conversion`, envio
+da conversão de um pedido) e Configurações (`settings`: planilhas, certificado e ajuda). A atualização do app
+(`features/updates`) tem uma seção nas Configurações e um aviso na barra de status.
 
-Infraestrutura transversal (EventBus, storage, status bar, observability, DSChart):
+Infraestrutura transversal (EventBus, storage, status bar, observability, threading):
 [`app-infrastructure.md`](app-infrastructure.md).
 
 ---
@@ -90,12 +92,14 @@ feature/
 
 **Regras rápidas:**
 
-- `domain/` é o centro — as outras camadas importam daqui, nunca uma da outra
+- `domain/` é o centro: `presentation/` importa os models daqui, e o caso de uso importa o `data/` (o repository) da
+  própria feature. `presentation/` e `data/` nunca importam uma da outra
 - `data/` só existe se a feature faz chamada ao backend; features locais não têm essa camada
-- `view.py` expõe `pyqtSignal` com nome de domínio e uma `@property view_title -> str`
+- `view.py` expõe `pyqtSignal` com nome de domínio
 - `view.py` **não** abre dialogs nem faz decisões — só emite signals puros
 - `controller.py` cola tudo: abre dialogs, conecta signals da view ao viewmodel e signals do domínio de volta à view
-- `viewmodel.py` usa `ThreadPoolExecutor` só se houver I/O (chamada de rede); validação local é síncrona
+- `viewmodel.py` usa `BackgroundTasks` só se houver I/O (chamada de rede); validação local é síncrona
+  ([`app-infrastructure.md`](app-infrastructure.md#threading))
 - `events.py` define `FeatureEvents(Enum)` — os valores de log ficam aqui, não no `AppEvent` global
 - Models de domínio têm sufixo `Model` (ex: `SheetModel`) para distinguir no uso
 
@@ -113,6 +117,8 @@ feature/
 - Código reaproveitado por mais de uma feature vive em `features/_shared/` (ex: `ErrorMapper`, que converte o corpo de
   erro do backend em `ErrorModel`). Só entra ali quando existe mais de um consumidor de verdade — model de uma feature
   só fica na feature
+- `maria_cacau/shared/` (no topo do pacote, fora de `features/`) guarda o que as telas de relatório dividem (o
+  `ReportControllerMixin`); `maria_cacau/testing/` guarda os dublês do ambiente de teste (`MC_ENVIRONMENT=test`)
 
 O `__init__.py` de cada feature exporta apenas o Controller — o View é detalhe interno. Nomeação de arquivos com `_` e
 imports: [`code/conventions.md`](../../code/conventions.md).
@@ -123,10 +129,14 @@ imports: [`code/conventions.md`](../../code/conventions.md).
 
 | Módulo | Pode importar de |
 | --- | --- |
-| `design_system/` | `assets/` apenas — zero dependência de `core` ou `features` |
-| `core/` | `design_system/` |
-| `features/` | `core/`, `design_system/`, `assets/` |
-| `backend/` | de fora de `backend/`, só `core.network` (contrato `HTTPRequest`/`HTTPResponse`), `core.storage` (`CacheStorage`, `SecurityStorage`, `StorageKey`: credenciais e cache) e `core.observability` (logs) |
+| `mc_designsystem` (pacote externo) | Não conhece o app |
+| `assets/` | Nada do app |
+| `core/` | `mc_designsystem`, `assets/` e, só no ramo do ambiente de teste, `testing/` |
+| `shared/` | `core/`, `mc_designsystem`, `assets/` |
+| `features/` | `core/`, `shared/`, `mc_designsystem`, `assets/` |
+| `backend/` | de fora de `backend/`, só `core.network` (contrato `HTTPRequest`/`HTTPResponse`), `core.storage` (`CacheStorage`, `SecurityStorage`, `StorageKey`: credenciais e cache), `core.observability` (logs) e `core.environment` (escolhe o ambiente); no ramo do ambiente de teste, também `testing/` |
+| `testing/` | `core.environment`, `core.storage` e `backend/` (`data_source`, `utils`), para imitar o que substitui |
+| `app/` | Tudo: é a composição (instancia o `BackendServer`, abre a janela) |
 
 Esta é a única tabela de dependências do projeto; os outros documentos linkam para cá.
 
@@ -136,6 +146,6 @@ Esta é a única tabela de dependências do projeto; os outros documentos linkam
 
 - [`../../code/conventions.md`](../../code/conventions.md) — signals como delegates, contratos de camada (ABC/Protocol),
   DTOs, ErrorModel, imports internos, nomeação de arquivo
-- [`app-infrastructure.md`](app-infrastructure.md) — EventBus, storage, status bar, observability, DSChart, fonte única
+- [`app-infrastructure.md`](app-infrastructure.md) — EventBus, storage, status bar, observability, threading, fonte única
   de verdade
 - [`backend/overview.md`](../../backend/overview.md) — referência técnica do módulo backend

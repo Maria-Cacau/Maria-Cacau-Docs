@@ -101,35 +101,14 @@ Para adicionar um novo evento: acrescentar valor ao `AppEvent` e chamar `observa
 
 ## Threading
 
-Padrão de todas as features: `ThreadPoolExecutor(max_workers=1)` no `ViewModel`. Operações com I/O (chamadas ao backend)
-rodam em background; o resultado volta pra main thread via `pyqtSignal`. Operações de cache local (leitura de JSON) são
-síncronas — sem thread.
+Todo `ViewModel` com I/O (chamadas ao backend) cria um `BackgroundTasks` (`core/background_tasks.py`), um
+`ThreadPoolExecutor(max_workers=1)` que registra o que está na fila ou rodando. O resultado volta pra main thread via
+`pyqtSignal`. Operações de cache local (leitura de JSON) são síncronas — sem thread.
 
----
-
-## Gráficos (`DSChart`)
-
-Componente `design_system/components/chart/` — widget reutilizável baseado em `matplotlib` + `seaborn`, embutido
-diretamente nas views via Qt.
-
-| Símbolo | Descrição |
-| --- | --- |
-| `DSChartType` | Enum `BAR` / `PIE` — tipo de visualização |
-| `DSChart` | `QWidget` com `FigureCanvasQTAgg` dentro de `QScrollArea` |
-| `update_data(data, title)` | Alimenta o gráfico com dados novos e re-renderiza |
-| `clear()` | Limpa a figura e renderiza estado vazio — chamado em `prepare_to_fetch()` |
-| `set_type(DSChartType)` | Troca o tipo sem precisar repassar os dados |
-| `copy_to_clipboard()` | Exporta o gráfico como PNG para a área de transferência (150 dpi) |
-| `save_to_file()` | Salva como PNG ou SVG via diálogo de arquivo |
-
-**Scroll horizontal**: para gráficos de barras com muitos itens, o canvas é redimensionado via
-`canvas.resize(n * 22px, viewport_h)` — se ultrapassar o viewport, a barra de scroll cinza aparece automaticamente.
-
-**Paleta**: barras usam `YlOrBr` invertido (marrom escuro nas maiores quantidades); pizza usa `Set2`. Labels de pizza
-com >10 fatias vão para legenda lateral.
-
-**Uso nas views**: `summary/presentation/view.py` usa `DSChart(DSChartType.BAR)` com `DSComboBox` pra alternar pra
-pizza; `delivery/presentation/view.py` usa `DSChart(DSChartType.PIE)` fixo (modalidades de entrega).
+A regra: **tarefa de feature usa `BackgroundTasks`, nunca um `ThreadPoolExecutor` próprio.** A atualização do
+app só instala quando `BackgroundTasks.all_finished()` é verdadeiro; uma tarefa criada fora dele não é esperada, e a
+atualização pode substituir o app com ela em andamento. A exceção é a própria atualização, que não pode esperar por
+si mesma.
 
 ---
 

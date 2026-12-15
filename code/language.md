@@ -14,9 +14,9 @@
 | Commits | Inglês | Histórico legível por ferramentas e por quem vem de fora |
 | PRs | pt-BR | Revisados pelo time |
 
-O `ruff`, com a regra `D` e `convention = "google"` nos módulos, exige docstring em todo item
-público e valida o formato — a ferramenta barra o que faltar, ninguém depende de revisão para
-lembrar. Seções
+Nos módulos (ex.: `MC-DesignSystem`), o `ruff` com a regra `D` e `convention = "google"` exige docstring em todo
+item público e valida o formato — a ferramenta barra o que faltar. No app, o `ruff.toml` não liga a `D`: a
+docstring é conferida na revisão. Seções
 `Args:`/`Returns:`/`Raises:` mantêm as palavras-chave em inglês: são as que IDE e geradores de
 documentação reconhecem; o conteúdo segue em pt-BR.
 

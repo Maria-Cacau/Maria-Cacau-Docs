@@ -51,8 +51,10 @@ Ver [`language.md`](language.md#docstrings-e-comentários-independentes-de-conte
 ## Imports Internos
 
 **Dentro do mesmo pacote, import relativo.** Absoluto (`from maria_cacau....`) fica reservado
-para cruzar pacotes de topo distintos — ex.: `core/error/models.py` importando `design_system`
-(`core/x` × `design_system`), ou uma feature importando `core/storage` (`features/y` × `core/x`).
+para cruzar pacotes de topo distintos — ex.: `core/error/models.py` importando `mc_designsystem`
+(`core/x` × `mc_designsystem`), ou uma feature importando `core/storage` (`features/y` × `core/x`). Entre duas
+features (`features/auth` × `features/sheets`, ou duas sub-features de `home/`) o pacote de topo é o mesmo, mas cada
+feature é um pacote próprio: vale o import absoluto.
 
 ```python
 # core/network/_client.py — módulos irmãos, mesmo pacote

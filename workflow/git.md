@@ -20,6 +20,8 @@ corrigidos no mesmo PR.
 
 - `<nome>` em kebab-case, minúsculo e curto: `ds-badge-dot`, `pre-merge`. Design system usa o prefixo `ds-`.
 - `develop/<nome>` não existe (conflito de ref com `develop`): usar `epic/<nome>`.
+- O `MC-DesignSystem` não tem `develop`: as branches de trabalho saem da `main` (ou da `epic/<nome>`) e o PR volta
+  para ela.
 - Branch mergeada é apagada automaticamente.
 
 ## Título do PR
@@ -39,8 +41,8 @@ corrigidos no mesmo PR.
 
 Sem card e sem CI de release, fica só o padrão: `<Tipo>: <texto>`.
 
-Exemplos: `[KTK-239] Feature: DSProgressBar` (MC-DesignSystem), `[KTK-239] Test: DSProgressBar` (o PR de
-testes dele), `[KTK-148] Feature - Design System: badge usa o DSDot` (App, com área),
+Exemplos: `[KTK-239][MINOR] Feature: DSProgressBar` (MC-DesignSystem, que tem CI de release), `[KTK-239][NONE] Test:
+DSProgressBar` (o PR de testes dele), `[KTK-148] Feature - Design System: badge usa o DSDot` (App, com área),
 `[KTK-208][MINOR] Docs - Workflow: fluxo de git` (módulo com release), `CI: pre-merge com check de evidência`
 (sem card).
 
@@ -91,7 +93,8 @@ Tipo do teste:
 
 `Test` é o PR que só mexe em teste, com no máximo o mínimo no código para o teste funcionar (um
 identificador, por exemplo). Código novo com o teste junto continua `Feature` ou `Fix`, sem label de
-teste. Snapshots do design system seguem as labels deles (`snapshots:accept`, `snapshots:all`).
+teste. Snapshots do design system se aceitam marcando o checkbox do comentário do bot no PR; o `MC-DesignSystem` não
+escuta as labels `snapshots:accept` e `snapshots:all`.
 
 ## PRs empilhados
 
@@ -121,6 +124,19 @@ PR que só puxa o que já entrou acima (`main` → `develop`, `develop` → `epi
 branch de cima, sem card, título `Sync - <head> → <base>: <o que traz>`, labels `gitflow-sync` e
 `no-evidence`. Entra com merge commit (nunca squash), para as duas branches manterem o histórico comum e
 o próximo sync mostrar só commits novos.
+
+## PR de release
+
+O `release/X.Y.Z` é aberto pelo workflow `pr-release` (disparo manual, escolhendo `major`, `minor` ou `patch`), a
+partir da `develop`, e vai para a `main`:
+
+- **Título:** `Release X.Y.Z`, posto pelo workflow (sem card, sem tipo de release: o PR é o próprio release).
+- **Corpo:** nasce vazio e precisa ser preenchido com o template; o que está nele vira a nota da release publicada.
+- **Evidência:** `no-evidence` ou a EVD, como em qualquer PR ([`evidence.md`](evidence.md)); o PR de release do app
+  também roda a regressão no app instalado.
+- **Imagens da regressão:** as novas são aceitas pelo workflow `regression-accept`, na branch de release, e o diff
+  delas é revisado no PR; o push do bot derruba a aprovação do PR, que precisa ser dada de novo.
+- **Merge:** squash na `main`, como a tabela de Merge. Depois, a `main` volta para a `develop` por um PR de sync.
 
 ## Merge
 
