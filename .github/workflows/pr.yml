@@ -14,7 +14,7 @@ jobs:
       actions: write
       contents: read
       pull-requests: read
-    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/docs-pipeline.yml@v2
+    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/docs-pipeline.yml@v3
     with:
       pr-title: true
     secrets:

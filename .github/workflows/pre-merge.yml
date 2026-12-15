@@ -13,6 +13,6 @@ jobs:
       actions: write
       pull-requests: read
       contents: read
-    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/evidence-sweep.yml@v2
+    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/evidence-sweep.yml@v3
     secrets:
       notion-token: ${{ secrets.NOTION_EVIDENCE_TOKEN }}
