@@ -2,13 +2,13 @@
 
 Checklist de todo repositório novo da Maria Cacau. As regras de git, evidência e release ficam em
 [`git.md`](git.md) e [`evidence.md`](evidence.md); aqui só o que o repositório precisa ter configurado para elas
-valerem. Referência viva: `Maria-Cacau/MC-Assets` (branch `ci/actions-v3` ou `main`).
+valerem. Referência viva: `Maria-Cacau/MC-Assets` (branch `main`).
 
 ## 1. Configurações do repositório
 
 | Configuração | Valor | Por quê |
 | --- | --- | --- |
-| Merge | Só squash (merge commit desligado) | Um commit por entrega na `main` ([`git.md`](git.md#merge)) |
+| Merge | Squash; merge commit ligado só em repositório com `develop` | Um commit por entrega na `main` ([`git.md`](git.md#merge)); o sync usa merge commit |
 | Título do squash | `PR_TITLE` | A release lê o tipo no título do PR |
 | Mensagem do squash | `PR_BODY` | Commits de bot com `[skip ci]` não chegam à `main` e não pulam o CI |
 | Auto-merge | Ligado | Os PRs de sync e de release precisam dele |
@@ -34,9 +34,12 @@ valerem. Referência viva: `Maria-Cacau/MC-Assets` (branch `ci/actions-v3` ou `m
 
 O `kings-agent` nunca entra na lista: a IA não mergeia código sozinha.
 
+**Só rulesets, nunca a branch protection antiga junto.** As duas valem ao mesmo tempo, e a antiga não conhece o
+bypass do ruleset: com ela ligada, o `Self-update` é recusado por falta de review.
+
 ## 3. Workflows
 
-Os três chamam `Maria-Cacau/Maria-Cacau-Actions` na tag `v3`. `pr.yml` tem um único job, `pipeline`, e o check
+Os dois chamam `Maria-Cacau/Maria-Cacau-Actions` na tag `v3`. `pr.yml` tem um único job, `pipeline`, e o check
 `pipeline / Result` é o único exigido. Draft não roda pipeline ([`git.md`](git.md#prs-empilhados)). O exemplo vem
 do `MC-Assets`; o `uses` do `pr.yml` muda por repositório (`assets-pipeline.yml` ali).
 
@@ -65,6 +68,7 @@ jobs:
     secrets:
       notion-token: ${{ secrets.NOTION_EVIDENCE_TOKEN }}
       notion-sync-token: ${{ secrets.NOTION_EVIDENCE_SYNC_TOKEN }}
+      actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
 ```
 
 `.github/workflows/recheck.yml`
@@ -92,33 +96,10 @@ jobs:
       notion-token: ${{ secrets.NOTION_EVIDENCE_TOKEN }}
 ```
 
-`.github/workflows/ci-self-update.yml`
+## 4. Self-update: PR só de CI entra sozinho
 
-```yaml
-name: ci-self-update
-
-# A PR that only touches .github/ is merged by the bot once
-# `pipeline / Result` is green; the workflow_run trigger re-runs it when the pipeline finishes.
-on:
-  pull_request:
-    branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
-  workflow_run:
-    workflows: [pr]
-    types: [completed]
-
-permissions: {}
-
-jobs:
-  ci-self-update:
-    permissions:
-      pull-requests: read
-    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/ci-self-update.yml@v3
-    secrets:
-      actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
-```
-
-## 4. Regra do ci-self-update
+`Self-update` é o último job do `pipeline`, depois do `Result`. Não é check exigido e não tem arquivo próprio no
+repositório: basta passar o secret `actions-bot-private-key` no `pr.yml`. Sem o secret, ele não faz nada.
 
 O PR é mergeado em squash pelo `kings-actions-bot`, sem review humano, quando **todas** valem:
 
@@ -127,11 +108,15 @@ O PR é mergeado em squash pelo `kings-actions-bot`, sem review humano, quando *
 - O título não tem `[MAJOR]`, `[MINOR]` nem `[PATCH]`.
 - `pipeline / Result` está verde.
 
-Qualquer outro PR segue o review normal. O workflow roda de novo no `workflow_run` do `pr` porque o check só fica
-verde depois do pipeline.
+Qualquer outro PR segue o review normal. O bot só mergeia o commit que passou na CI: um push depois do check
+cancela o merge.
+
+**Por que não é um workflow com `workflow_run`:** esse gatilho é inseguro (o `Verify` barra) e só funciona depois
+que o arquivo já está na `main`.
 
 **Por que não é auto-merge:** o auto-merge do GitHub ignora o bypass do ruleset e esperaria a aprovação humana
-que a regra dispensa. O bot mergeia direto, usando o bypass `pull_request` da `main`.
+que a regra dispensa. O bot mergeia direto com `gh pr merge --admin`, a única forma de o `gh`
+usar o bypass `pull_request` da `main`. O `--admin` é só desse job.
 
 ## 5. Pré-requisitos da organização
 
