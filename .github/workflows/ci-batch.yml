@@ -1,11 +1,11 @@
 name: ci-batch
 
-# A PR that only touches .github/ and carries the `ci-batch` label is merged by the bot once
+# A PR that only touches .github/ is merged by the bot once
 # `pipeline / Result` is green; the workflow_run trigger re-runs it when the pipeline finishes.
 on:
   pull_request:
     branches: [main]
-    types: [labeled, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_run:
     workflows: [pr]
     types: [completed]
