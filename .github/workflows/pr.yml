@@ -14,10 +14,11 @@ jobs:
       actions: write
       contents: read
       pull-requests: read
-    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/docs-pipeline.yml@v2
+    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/docs-pipeline.yml@v3
     with:
       pr-title: true
     secrets:
       notion-token: ${{ secrets.NOTION_EVIDENCE_TOKEN }}
       anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
       claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}

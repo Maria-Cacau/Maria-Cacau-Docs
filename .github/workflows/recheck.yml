@@ -15,6 +15,6 @@ jobs:
     permissions:
       actions: write
       pull-requests: read
-    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/recheck.yml@v2
+    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/recheck.yml@v3
     secrets:
       notion-token: ${{ secrets.NOTION_EVIDENCE_TOKEN }}
