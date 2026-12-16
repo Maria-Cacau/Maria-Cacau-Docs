@@ -15,6 +15,7 @@
 | Funções utilitárias | Funções soltas no módulo, não classes com `@staticmethod`; exceção: Mapper (ver [Utilitários](#utilitários-e-mappers)) |
 | Imports internos | Relativo (`.`/`..`) dentro do mesmo pacote; absoluto só entre pacotes de topo distintos (ex.: `core/x` × `features/y`) |
 | Nomeação de arquivos | `_prefixo.py` para módulo interno; sem `_` só no que é importado direto por fora |
+| Pasta `_internal/` | Três ou mais módulos internos ao lado do módulo público vão para `_internal/` (ver [Pasta `_internal/`](#pasta-_internal)) |
 | Docstrings e comentários | Ver [`language.md`](language.md) |
 | Idioma | Ver [`language.md`](language.md) |
 
@@ -130,6 +131,37 @@ código novo, seguir `core/network/`, não `core/error/`.
 
 Empacotar por tipo/forma (`types/`, `handlers/`) em vez de por colaboração não é o critério: a
 pasta existe quando há colaboração própria dentro dela, não para agrupar "todos os handlers".
+
+### Pasta `_internal/`
+
+**Quando as partes internas de um módulo público passam a ser três ou mais, elas vão para uma
+subpasta `_internal/`.** Com uma ou duas, continuam ao lado dele, como `_nome.py`. A pasta deixa à
+vista só o que se usa de fora.
+
+```text
+components/tables/
+├── __init__.py
+├── table.py        ← público: DSTable
+├── types.py        ← público
+└── _internal/
+    ├── __init__.py
+    ├── cells.py    ← sem _, a pasta já diz que é interno
+    ├── model.py
+    ├── sizing.py
+    └── ...
+```
+
+- **O `_` fica na pasta**, não nos arquivos dentro dela.
+- **Só o pacote dono importa dela.** Parte que outro pacote também usa não é interna: vai para um
+  lugar comum.
+- **Um nível só.** `_internal/` não tem subpasta; se precisar, o componente está grande demais.
+- **O `__init__.py` da pasta não exporta nada.** Teste pode importar pelo caminho completo.
+
+A regra é para pacote que mistura público e interno. Pacote em que quase tudo é interno atrás do
+`__init__.py`, como `core/network/` e `core/storage/`, continua com `_nome.py`.
+
+`_internal/` é o nome usado por bibliotecas Python conhecidas (pip, Pydantic). O limite de três é
+escolha nossa: nenhuma fonte define um número.
 
 ### `__init__.py` como superfície pública
 
