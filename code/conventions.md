@@ -15,7 +15,7 @@
 | Funções utilitárias | Funções soltas no módulo, não classes com `@staticmethod`; exceção: Mapper (ver [Utilitários](#utilitários-e-mappers)) |
 | Imports internos | Relativo (`.`/`..`) dentro do mesmo pacote; absoluto só entre pacotes de topo distintos (ex.: `core/x` × `features/y`) |
 | Nomeação de arquivos | `_prefixo.py` para módulo interno fora de `_internal/`; sem `_` só no que é importado direto por fora |
-| Pasta `_internal/` | Todo arquivo ou função auxiliar de um componente vai para `_internal/`, mesmo que seja um só (ver [Pasta `_internal/`](#pasta-_internal)) |
+| Pasta `_internal/` | Nos módulos (ex.: `MC-DesignSystem`), todo arquivo ou função auxiliar de um componente vai para `_internal/`, mesmo que seja um só; no app, quando fizer sentido (ver [Pasta `_internal/`](#pasta-_internal)) |
 | Docstrings e comentários | Ver [`language.md`](language.md) |
 | Idioma | Ver [`language.md`](language.md) |
 
@@ -134,10 +134,15 @@ pasta existe quando há colaboração própria dentro dela, não para agrupar "t
 
 ### Pasta `_internal/`
 
-**Regra para todos os componentes: arquivo ou função auxiliar fica numa subpasta `_internal/`, desde
-o primeiro.** Não existe número mínimo: um componente com um único arquivo auxiliar também cria a
-pasta. Assim todos ficam organizados do mesmo jeito, só aparece o que se usa de fora, e ninguém
-precisa mover arquivo quando o componente cresce. Método privado da própria classe continua nela.
+**Nos módulos, como o `MC-DesignSystem`, é regra para todo componente: arquivo ou função auxiliar
+fica numa subpasta `_internal/`, desde o primeiro.** Não existe número mínimo: um componente com um
+único arquivo auxiliar também cria a pasta. Assim todos ficam organizados do mesmo jeito, só aparece
+o que se usa de fora, e ninguém precisa mover arquivo quando o componente cresce. Método privado da
+própria classe continua nela.
+
+**No app, usar quando fizer sentido.** O app é organizado por feature, e nessa arquitetura nem sempre
+há uma parte interna para separar. Quando houver, como numa feature modularizada com peças que só ela
+usa, a pasta segue as mesmas regras abaixo.
 
 Com um arquivo só:
 
@@ -174,8 +179,8 @@ components/tables/
 - **Um nível só.** `_internal/` não tem subpasta; se precisar, o componente está grande demais.
 - **O `__init__.py` da pasta não exporta nada.** Teste pode importar pelo caminho completo.
 
-A regra é para pacote que mistura público e interno. Pacote em que quase tudo é interno atrás do
-`__init__.py`, como `core/network/` e `core/storage/`, continua com `_nome.py`.
+No app, pacote em que quase tudo é interno atrás do `__init__.py`, como `core/network/` e
+`core/storage/`, continua com `_nome.py`.
 
 `_internal/` é o nome usado por bibliotecas Python conhecidas (pip, Pydantic).
 
