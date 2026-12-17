@@ -111,6 +111,10 @@ O PR é mergeado em squash pelo `kings-actions-bot`, sem review humano, quando *
 Qualquer outro PR segue o review normal. O bot só mergeia o commit que passou na CI: um push depois do check
 cancela o merge.
 
+**Mudança de CI em todos os repositórios** (um parâmetro novo, um workflow novo): a IA abre um PR desses em cada
+repositório, no mesmo lote, com título `[NONE]`, e cada um entra sozinho quando fica verde. Não existe cópia central
+dos workflows nem distribuição automática.
+
 **Por que não é um workflow com `workflow_run`:** esse gatilho é inseguro (o `Verify` barra) e só funciona depois
 que o arquivo já está na `main`.
 
