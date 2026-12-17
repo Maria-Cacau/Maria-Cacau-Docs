@@ -34,17 +34,17 @@ corrigidos no mesmo PR.
 | Parte | Regra |
 | --- | --- |
 | `[KTK-<n>]` | Só quando o trabalho tem card no Notion |
-| `[<RELEASE>]` | Só quando o repositório tem CI de release (o `pr.yml` ou o `pre-merge.yml` passa `pr-title: true`): `MAJOR`, `MINOR`, `PATCH` ou `NONE`. A label `no-version` no PR dispensa. O Maria-Cacau-App não usa |
+| `[<RELEASE>]` | Só quando o repositório tem CI de release (o `pr.yml` ou o `pre-merge.yml` passa `pr-title: true`): `MAJOR`, `MINOR`, `PATCH` ou `NONE`, e só no PR para a `main`, o único que gera versão. Num PR para `epic/*`, `develop` ou a branch de outro PR, fica de fora e não é checado. O Maria-Cacau-App não usa |
 | `<Tipo>` | `Feature`, `Fix`, `Test`, `CI`, `Docs` ou `Refactor` |
 | `<Área>` | Só quando diz algo que o repositório não diz, em Title Case. No App, `Design System` ajuda; no MC-DesignSystem, repete o repo e fica de fora |
 | `<texto>` | No idioma de PR do repositório, curto e direto, sem ponto final: o que o PR entrega. Começa em minúscula, menos quando é um nome do código. PR que cria uma peça leva só o nome dela (`DSProgressBar`); os detalhes ficam no Overview |
 
 Sem card e sem CI de release, fica só o padrão: `<Tipo>: <texto>`.
 
-Exemplos: `[KTK-239][MINOR] Feature: DSProgressBar` (MC-DesignSystem, que tem CI de release), `[KTK-239][NONE] Test:
-DSProgressBar` (o PR de testes dele), `[KTK-148] Feature - Design System: badge usa o DSDot` (App, com área),
-`[KTK-208][MINOR] Docs - Workflow: fluxo de git` (módulo com release), `CI: pre-merge com check de evidência`
-(sem card).
+Exemplos: `[KTK-239][MINOR] Feature: DSProgressBar` (MC-DesignSystem, que tem CI de release), `[KTK-239] Test:
+DSProgressBar` (o PR de testes dele, que vai para a branch do outro), `[KTK-148] Feature - Design System:
+badge usa o DSDot` (App, com área), `[KTK-208][MINOR] Docs - Workflow: fluxo de git` (módulo com release),
+`CI: pre-merge com check de evidência` (sem card).
 
 ## Idioma do PR
 
