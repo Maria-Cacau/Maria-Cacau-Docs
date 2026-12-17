@@ -174,8 +174,8 @@ components/tables/
 - **Só a própria biblioteca importa dela.** Outro componente pode reaproveitar uma parte, como a
   `DSTable`, que desenha o cartão com `containers/_internal/card_paint.py`. Quem usa a biblioteca
   nunca importa.
-- **Parte sem dono vai para o `_internal/` de cima.** Se não pertence a um componente específico,
-  como `box_paint.py`, fica em `components/_internal/`.
+- **O que vários componentes usam não é interno de nenhum:** vai para `shared/`, ao lado de
+  `components/` (ver [Pasta `shared/`](#pasta-shared)).
 - **Um nível só.** `_internal/` não tem subpasta; se precisar, o componente está grande demais.
 - **O `__init__.py` da pasta não exporta nada.** Teste pode importar pelo caminho completo.
 
@@ -186,6 +186,26 @@ No app, pacote em que quase tudo é interno atrás do `__init__.py`, como `core/
 
 No `MC-DesignSystem` ainda há componentes com `_nome.py` ao lado do módulo público, como
 `icons/_icon_paint.py`. Não é padrão a copiar: cada um passa para `_internal/` quando for revisado.
+
+### Pasta `shared/`
+
+**Nos módulos, o que mais de um componente usa fica em `shared/`, ao lado de `components/`.** É o
+caso de um mixin genérico, como `DSRoundable` (cantos arredondados), ou de um desenho comum, como
+`box_paint.py`, usado pelo badge e pelo cartão.
+
+```text
+mc_designsystem/
+├── tokens/
+├── shared/
+│   ├── __init__.py     ← exporta o que é público (DSRoundable)
+│   ├── roundable.py
+│   └── box_paint.py
+└── components/
+```
+
+- **Só o que é genérico.** Um mixin que nasce de outro contexto fica junto dele: `DSPaletteable`
+  continua ao lado da paleta.
+- **Não existe `components/_internal/`.** O `_internal/` é sempre de um componente.
 
 ### `__init__.py` como superfície pública
 
