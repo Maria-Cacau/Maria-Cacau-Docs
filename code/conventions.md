@@ -14,8 +14,8 @@
 | DTOs | `@dataclass` |
 | Funções utilitárias | Funções soltas no módulo, não classes com `@staticmethod`; exceção: Mapper (ver [Utilitários](#utilitários-e-mappers)) |
 | Imports internos | Relativo (`.`/`..`) dentro do mesmo pacote; absoluto só entre pacotes de topo distintos (ex.: `core/x` × `features/y`) |
-| Nomeação de arquivos | `_prefixo.py` para módulo interno; sem `_` só no que é importado direto por fora |
-| Pasta `_internal/` | Três ou mais módulos internos ao lado do módulo público vão para `_internal/` (ver [Pasta `_internal/`](#pasta-_internal)) |
+| Nomeação de arquivos | `_prefixo.py` para módulo interno fora de `_internal/`; sem `_` só no que é importado direto por fora |
+| Pasta `_internal/` | Todo arquivo ou função auxiliar de um componente vai para `_internal/`, mesmo que seja um só (ver [Pasta `_internal/`](#pasta-_internal)) |
 | Docstrings e comentários | Ver [`language.md`](language.md) |
 | Idioma | Ver [`language.md`](language.md) |
 
@@ -134,9 +134,23 @@ pasta existe quando há colaboração própria dentro dela, não para agrupar "t
 
 ### Pasta `_internal/`
 
-**Quando as partes internas de um módulo público passam a ser três ou mais, elas vão para uma
-subpasta `_internal/`.** Com uma ou duas, continuam ao lado dele, como `_nome.py`. A pasta deixa à
-vista só o que se usa de fora.
+**Regra para todos os componentes: arquivo ou função auxiliar fica numa subpasta `_internal/`, desde
+o primeiro.** Não existe número mínimo: um componente com um único arquivo auxiliar também cria a
+pasta. Assim todos ficam organizados do mesmo jeito, só aparece o que se usa de fora, e ninguém
+precisa mover arquivo quando o componente cresce. Método privado da própria classe continua nela.
+
+Com um arquivo só:
+
+```text
+components/containers/
+├── __init__.py
+├── container.py    ← público: DSContainer
+└── _internal/
+    ├── __init__.py
+    └── card_paint.py
+```
+
+Com vários:
 
 ```text
 components/tables/
@@ -152,16 +166,21 @@ components/tables/
 ```
 
 - **O `_` fica na pasta**, não nos arquivos dentro dela.
-- **Só o pacote dono importa dela.** Parte que outro pacote também usa não é interna: vai para um
-  lugar comum.
+- **Só a própria biblioteca importa dela.** Outro componente pode reaproveitar uma parte, como a
+  `DSTable`, que desenha o cartão com `containers/_internal/card_paint.py`. Quem usa a biblioteca
+  nunca importa.
+- **Parte sem dono vai para o `_internal/` de cima.** Se não pertence a um componente específico,
+  como `box_paint.py`, fica em `components/_internal/`.
 - **Um nível só.** `_internal/` não tem subpasta; se precisar, o componente está grande demais.
 - **O `__init__.py` da pasta não exporta nada.** Teste pode importar pelo caminho completo.
 
 A regra é para pacote que mistura público e interno. Pacote em que quase tudo é interno atrás do
 `__init__.py`, como `core/network/` e `core/storage/`, continua com `_nome.py`.
 
-`_internal/` é o nome usado por bibliotecas Python conhecidas (pip, Pydantic). O limite de três é
-escolha nossa: nenhuma fonte define um número.
+`_internal/` é o nome usado por bibliotecas Python conhecidas (pip, Pydantic).
+
+No `MC-DesignSystem` ainda há componentes com `_nome.py` ao lado do módulo público, como
+`icons/_icon_paint.py`. Não é padrão a copiar: cada um passa para `_internal/` quando for revisado.
 
 ### `__init__.py` como superfície pública
 
