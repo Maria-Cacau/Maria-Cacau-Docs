@@ -42,9 +42,9 @@ corrigidos no mesmo PR.
 Sem card e sem CI de release, fica só o padrão: `<Tipo>: <texto>`.
 
 Exemplos: `[KTK-239][MINOR] Feature: DSProgressBar` (MC-DesignSystem, que tem CI de release), `[KTK-239] Test:
-DSProgressBar` (o PR de testes dele, que vai para a branch do outro), `[KTK-148] Feature - Design System: badge usa o DSDot` (App, com área),
-`[KTK-208][MINOR] Docs - Workflow: fluxo de git` (módulo com release), `CI: pre-merge com check de evidência`
-(sem card).
+DSProgressBar` (o PR de testes dele, que vai para a branch do outro), `[KTK-148] Feature - Design System:
+badge usa o DSDot` (App, com área), `[KTK-208][MINOR] Docs - Workflow: fluxo de git` (módulo com release),
+`CI: pre-merge com check de evidência` (sem card).
 
 ## Idioma do PR
 
