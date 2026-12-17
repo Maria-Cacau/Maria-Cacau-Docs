@@ -15,7 +15,7 @@
 | Funções utilitárias | Funções soltas no módulo, não classes com `@staticmethod`; exceção: Mapper (ver [Utilitários](#utilitários-e-mappers)) |
 | Imports internos | Relativo (`.`/`..`) dentro do mesmo pacote; absoluto só entre pacotes de topo distintos (ex.: `core/x` × `features/y`) |
 | Nomeação de arquivos | `_prefixo.py` para módulo interno fora de `_internal/`; sem `_` só no que é importado direto por fora |
-| Pasta `_internal/` | Parte interna de um módulo público vai para `_internal/`, mesmo que seja um arquivo só (ver [Pasta `_internal/`](#pasta-_internal)) |
+| Pasta `_internal/` | Todo arquivo ou função auxiliar de um componente vai para `_internal/`, mesmo que seja um só (ver [Pasta `_internal/`](#pasta-_internal)) |
 | Docstrings e comentários | Ver [`language.md`](language.md) |
 | Idioma | Ver [`language.md`](language.md) |
 
@@ -134,9 +134,23 @@ pasta existe quando há colaboração própria dentro dela, não para agrupar "t
 
 ### Pasta `_internal/`
 
-**As partes internas de um módulo público vão para uma subpasta `_internal/`, mesmo que seja um
-arquivo só.** A pasta deixa à vista só o que se usa de fora, e todo componente fica organizado do
-mesmo jeito.
+**Regra para todos os componentes: arquivo ou função auxiliar fica numa subpasta `_internal/`, desde
+o primeiro.** Não existe número mínimo: um componente com um único arquivo auxiliar também cria a
+pasta. Assim todos ficam organizados do mesmo jeito, só aparece o que se usa de fora, e ninguém
+precisa mover arquivo quando o componente cresce. Método privado da própria classe continua nela.
+
+Com um arquivo só:
+
+```text
+components/containers/
+├── __init__.py
+├── container.py    ← público: DSContainer
+└── _internal/
+    ├── __init__.py
+    └── card_paint.py
+```
+
+Com vários:
 
 ```text
 components/tables/
