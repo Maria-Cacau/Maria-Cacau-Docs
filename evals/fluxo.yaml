@@ -51,3 +51,12 @@
   - Um tópico por área, com um subtópico por PR que entrou na branch
   sources:
   - workflow/**/*.md
+- id: flow-backend-endpoint
+  area: fluxo
+  question: Vou criar um endpoint novo no back do app. O que precisa estar aprovado antes do código, e onde isso fica registrado?
+  expected:
+  - A arquitetura, com a rota e o fluxograma, e o payload, com a resposta e os erros
+  - Três to-dos no próprio card, Arquitetura, Payload e Código, com o fluxograma e o payload no card
+  - Nenhum código antes da aprovação do dono do projeto
+  sources:
+  - workflow/**/*.md
