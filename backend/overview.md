@@ -96,7 +96,17 @@ maria_cacau/backend/
 │   └── schemas/
 │       └── shared.schema.json      # $defs equivalentes em JSON Schema
 ├── features/
-│   ├── __init__.py                 # re-exporta auth_bp, orders_bp, sheet_bp (ponto de entrada do _server.py)
+│   ├── __init__.py                 # re-exporta address_bp, auth_bp, orders_bp, sheet_bp (ponto de entrada do _server.py)
+│   ├── address/                    # endereço por CEP, via ViaCEP; não depende da planilha conectada
+│   │   ├── __init__.py             # re-exporta address_bp
+│   │   ├── route.py                # address_bp — GET /address/<cep> (registrado direto no _server.py, sem before_request)
+│   │   ├── service.py              # valida o CEP, monta o ZipAddress + AddressMapper
+│   │   ├── repository.py           # chama o ViaCEP e traduz as falhas
+│   │   ├── errors.py               # CP01 (422), CP02 (404), CP03 (502)
+│   │   ├── models.py               # ZipAddress
+│   │   └── response/
+│   │       ├── schema.json
+│   │       └── example.json
 │   ├── auth/
 │   │   ├── __init__.py             # re-exporta auth_bp
 │   │   ├── route.py                # auth_bp — POST /auth + DELETE /auth (registrado direto no _server.py, sem before_request)
@@ -166,6 +176,7 @@ maria_cacau/backend/
 | `DELETE` | `/auth` | `auth_bp` | Limpa credenciais e vm do DataSource em memória (mantém `sheet_id`) |
 | `PUT` | `/sheet/{sheet_id}` | `sheet_bp` | Seleciona a planilha ativa no DataSource (mantém credenciais) |
 | `DELETE` | `/sheet` | `sheet_bp` | Limpa a planilha ativa do DataSource (mantém credenciais) |
+| `GET` | `/address/{cep}` | `address_bp` | Endereço de um CEP, com ou sem hífen. `422` (`CP01`) malformado, `404` (`CP02`) inexistente, `502` (`CP03`) ViaCEP indisponível |
 | `GET` | `/orders/payments-pendent` | `payments_bp` | Pedidos com pagamento pendente (`amount_pendent > 0`) para uma data |
 | `GET` | `/orders/deliveries` | `deliveries_bp` | Contagem de pedidos agrupada por tipo de entrega para uma data |
 | `GET` | `/orders` | `orders_bp` | Lista completa de pedidos de um período (`?start=DD/MM/YY&end=DD/MM/YY`) |
@@ -209,8 +220,8 @@ _app.register_blueprint(orders_bp)
 ```
 
 Ao adicionar uma nova subfeature de orders, basta registrá-la em `subfeatures/__init__.py` — ela herda automaticamente o
-`before_request` do pai. Rotas de infra (`auth`, `sheet`) são registradas diretamente em `_server.py` e **não** herdam o
-`check_connection`.
+`before_request` do pai. Rotas que não leem a planilha (`auth`, `sheet`, `address`) são registradas diretamente em
+`_server.py` e **não** herdam o `check_connection`.
 
 `GET /orders/<number>` (dinâmica) convive sem conflito com `GET /orders/payments-pendent` e `GET
 /orders/deliveries` (estáticas) — o Werkzeug sempre prioriza rota estática sobre dinâmica no mesmo
