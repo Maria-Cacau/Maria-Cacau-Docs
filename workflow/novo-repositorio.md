@@ -8,7 +8,7 @@ valerem. Referência viva: `Maria-Cacau/MC-Assets` (branch `main`).
 
 | Configuração | Valor | Por quê |
 | --- | --- | --- |
-| Merge | Squash; merge commit ligado só em repositório com `develop` | Um commit por entrega na `main` ([`git.md`](git.md#merge)); o sync usa merge commit |
+| Merge | Squash; merge commit ligado também em repositório com `develop` ou com `epic/*` | Um commit por entrega na `main` ([`git.md`](git.md#merge)); o sync e os PRs para `develop` ou `epic/*` usam merge commit |
 | Título do squash | `PR_TITLE` | A release lê o tipo no título do PR |
 | Mensagem do squash | `PR_BODY` | Commits de bot com `[skip ci]` não chegam à `main` e não pulam o CI |
 | Auto-merge | Ligado | Os PRs de sync e de release precisam dele |
