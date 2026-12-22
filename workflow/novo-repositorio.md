@@ -139,6 +139,7 @@ usar o bypass `pull_request` da `main`. O `--admin` é só desse job.
 | GitHub App `kings-actions-bot` | Instalado no repositório, com `contents: write` e `pull_requests: write` |
 | Secret da org `KINGS_ACTIONS_BOT_PRIVATE_KEY` | Visível para todos os repositórios |
 | Variável da org `KINGS_ACTIONS_BOT_CLIENT_ID` | Visível para todos os repositórios |
+| Propriedade personalizada `github-codeql-config-file` | Tipo texto; cada repositório com CodeQL define o próprio valor ([seção 7](#7-segurança)) |
 
 ## 6. Labels
 
@@ -164,10 +165,11 @@ Label que falta no repositório novo é criada por quem configura o repositório
 
 ### CodeQL sem a pasta de testes
 
-Servidor falso e dado de exemplo de teste dão alarme falso, então o CodeQL não lê `tests/`. Cada repositório guarda
-a própria lista, na ordem abaixo:
+Servidor falso e dado de exemplo de teste dão alarme falso, então o padrão é o CodeQL não ler `tests/`. O
+`Maria-Cacau-App` é a exceção: lista só parte das pastas, porque o motor do teste regressivo roda na CI com tokens e
+continua na análise. Cada repositório guarda a própria lista, na ordem abaixo:
 
-1. Ter `.github/codeql-config.yml` na `main` (o `MC-Module-Template` já traz) e, quando existir, na `develop`:
+1. Ter `.github/codeql-config.yml` na `main` (o `MC-Module-Template` já traz) e nas `develop` e `epic/**` que já existirem:
 
    ```yaml
    name: CodeQL
@@ -176,7 +178,8 @@ a própria lista, na ordem abaixo:
      - "tests/**"
    ```
 
-2. Dar à propriedade `github-codeql-config-file` do repositório o valor `./.github/codeql-config.yml`.
+2. Nas propriedades personalizadas do repositório, dar a `github-codeql-config-file` o valor
+   `./.github/codeql-config.yml`.
 3. Ligar a configuração automática do CodeQL.
 
 **O arquivo vem antes da propriedade:** com ela ligada, a análise de uma branch sem o arquivo falha.
