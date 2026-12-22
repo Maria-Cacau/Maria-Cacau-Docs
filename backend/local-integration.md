@@ -1,70 +1,62 @@
-# Integração Backend + Network + Local Client
+# Como o app usa o back
 
-> Como o backend local (in-process, sem servidor real) se conecta à camada de network.
-> Para o módulo de network em si, ver [`networking/overview.md`](../architecture/networking/overview.md).
-> Para o backend (rotas, estrutura), ver [`backend/overview.md`](overview.md).
-> Para a escolha do roteamento Flask, ver [`routes-decision.md`](routes-decision.md).
+> A ligação entre o app e o pacote `maria-cacau-backend`. O módulo de network está em
+> [`networking/overview.md`](../architecture/networking/overview.md); o pacote por dentro, em [`overview.md`](overview.md).
 
 ---
 
-## `LocalClient` — implementação local do `HTTPClientContract`
+## Montagem
 
-Roteia requests para o backend local (in-process). Nenhuma rede envolvida — Python chamando Python diretamente.
-Cada chamada passa por `observability.track()`, que loga `path`, `method`, `status` e `duration_s`.
-
-```python
-# core/network/_client.py
-
-class LocalClient:
-    """
-    Roteia requests para o backend local (in-process).
-    Nenhuma rede envolvida — Python chamando Python diretamente.
-    """
-    def __init__(self, backend: HTTPClientContract):
-        self._backend = backend
-
-    def execute(self, request: HTTPRequest) -> HTTPResponse:
-        return observability.track(request, lambda: self._backend.execute(request))
-```
-
-`LocalClient` recebe qualquer objeto que cumpra `HTTPClientContract` (`execute(request) -> HTTPResponse`)
-— o contrato do módulo de network. Não existe um protocolo separado para "backend local";
-é o mesmo `HTTPClientContract` do módulo de network.
-
----
-
-## O que o backend precisa implementar
-
-`BackendServer` (em `backend/_server.py`) implementa `execute()`, cumprindo `HTTPClientContract`
-diretamente. Internamente usa `Flask.test_client()` pra rotear, não `match/case`
-(ver [`routes-decision.md`](routes-decision.md) para a comparação das abordagens):
+Uma vez, no `AppCoordinator`:
 
 ```python
-# backend/_server.py
+from maria_cacau_backend import BackendServer, Environment
 
-class BackendServer:
-    def execute(self, request: HTTPRequest) -> HTTPResponse:
-        response = _client.open(
-            request.path,
-            method=request.method,
-            query_string=request.params,
-            json=request.body,
-        )
-        return HTTPResponse(
-            status_code=response.status_code,
-            headers=dict(response.headers),
-            body=response.data,
-        )
+configure(LocalClient(BackendServer(Environment(ENVIRONMENT), observability)))
 ```
 
-## Setup — uma vez no `AppCoordinator`
+O app entrega ao pacote o ambiente (`prod` ou `test`) e o observador, que recebe os eventos de log do back.
 
-```python
-from maria_cacau.core.network import configure, LocalClient
-from maria_cacau.backend._server import BackendServer
+## `LocalClient`
 
-configure(LocalClient(backend=BackendServer()))
+É a implementação de `HTTPClientContract` que fala com o pacote. Converte a requisição e a resposta entre os tipos do app
+e os do pacote, e registra cada chamada no log. É o único lugar de `core/network/` que importa o pacote.
+
+O resto do app conhece só `API`, `HTTPRequest` e `HTTPResponse`. Se o back virar um serviço online, muda o client.
+
+## Credenciais
+
+O pacote não lê o storage do app. O app guarda as credenciais e as envia por rota:
+
+| Credencial | Quando é enviada |
+| --- | --- |
+| Google e planilha ativa | Na abertura do app e quando mudam |
+| Meta | Na primeira entrada na área da Meta; de novo só se o certificado mudar |
+
+As duas saem do mesmo arquivo, o certificado que a pessoa escolhe no app: o JSON da service account do Google com um bloco
+opcional da Maria Cacau.
+
+```json
+{
+  "type": "service_account",
+  "...": "demais campos do Google",
+  "maria_cacau": {
+    "meta": { "access_token": "...", "dataset_id": "...", "test_event_code": null }
+  }
+}
 ```
 
-O resto da aplicação não sabe que o backend roda in-process, porque só conhece `API`/`HTTPRequest`/`HTTPResponse`. A
-decisão está em [`0011`](../decisions/0011-backend-local.md).
+O `AuthRepository` tira o bloco antes de autenticar e salvar, então a credencial do Google guardada fica igual ao arquivo
+original. Bloco `meta` sem `access_token` ou `dataset_id` é recusado (`AUTH002`) e nada é gravado. Remover as credenciais
+apaga também as da Meta.
+
+## Troca de versão
+
+A versão é fixa no `pyproject.toml` do app (`maria-cacau-backend==X.Y.Z`). O app só troca quando precisa de algo novo.
+Mudança que quebra o contrato sai como versão major do pacote.
+
+Para provar no app uma mudança ainda não publicada, usa-se a pre-release do workflow `dev-release` do MC-Backend.
+
+## Testes do app
+
+Os dublês da planilha, da Meta e do ViaCEP vêm de `maria_cacau_backend.testing`. O app não mantém cópias.

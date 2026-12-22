@@ -171,7 +171,7 @@ def get_client() -> HTTPClientContract:
 
 | Cenário | Como usar |
 | --------- | ----------- |
-| Backend local | `configure(LocalClient(backend=BackendServer()))` no `AppCoordinator` — ver [`backend/local-integration.md`](../../backend/local-integration.md) |
+| Backend local | `configure(LocalClient(BackendServer(...)))` no `AppCoordinator` — ver [`backend/local-integration.md`](../../backend/local-integration.md) |
 | Testes / mock | `override(FakeClient())` — qualquer objeto com `execute()`, ver "Como o consumer usa" abaixo |
 
 ---
@@ -194,7 +194,7 @@ class HTTPClientContract(Protocol):
     def execute(self, request: HTTPRequest) -> HTTPResponse: ...
 ```
 
-> A implementação `LocalClient` (também em `_client.py`) roteia para o backend in-process — ver
+> A implementação `LocalClient` (também em `_client.py`) converte e entrega ao pacote do backend — ver
 > [`backend/local-integration.md`](../../backend/local-integration.md).
 
 ---

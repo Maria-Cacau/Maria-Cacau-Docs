@@ -17,8 +17,7 @@
 tem até 1024 caracteres, arquivo acima disso) e um índice registra onde cada chave foi salva. O
 limite é o mesmo em todas as plataformas porque o Credential Manager do Windows aceita só
 ~2.560 bytes (UTF-16) — o JSON de uma Service Account do Google, com ~2400–2800 caracteres, vai
-para o arquivo. `StorageKey` lista as chaves lidas por mais de um consumidor (front grava, backend
-lê).
+para o arquivo. `StorageKey` lista as chaves usadas por mais de uma parte do app.
 
 `features/auth` usa `SecurityStorage` com chave `"google-credentials"` para persistir o JSON da Service Account.
 `features/sheets` usa `CacheStorage` para persistir a lista de planilhas conectadas (`[{nome, sheet_id}]`).
