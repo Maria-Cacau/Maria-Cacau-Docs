@@ -39,9 +39,11 @@ bypass do ruleset: com ela ligada, o `Self-update` é recusado por falta de revi
 
 ## 3. Workflows
 
-Os dois chamam `Maria-Cacau/Maria-Cacau-Actions` na tag `v3`. `pr.yml` tem um único job, `pipeline`, e o check
-`pipeline / Result` é o único exigido. Draft não roda pipeline ([`git.md`](git.md#prs-empilhados)). O exemplo vem
-do `MC-Assets`; o `uses` do `pr.yml` muda por repositório (`assets-pipeline.yml` ali).
+Os dois chamam `Maria-Cacau/Maria-Cacau-Actions` na tag `v3`. `pr.yml` tem dois jobs: `pipeline`, em que o check
+`pipeline / Result` é o único exigido, e `actions-flow-diff` (do KingsActions, na tag `v2`), que comenta no PR o
+desenho dos workflows que ele muda e nunca segura o merge. Draft não roda pipeline
+([`git.md`](git.md#prs-empilhados)). O exemplo vem do `MC-Assets`; o `uses` do `pr.yml` muda por repositório
+(`assets-pipeline.yml` ali).
 
 `.github/workflows/pr.yml`
 
@@ -69,6 +71,14 @@ jobs:
       notion-token: ${{ secrets.NOTION_EVIDENCE_TOKEN }}
       notion-sync-token: ${{ secrets.NOTION_EVIDENCE_SYNC_TOKEN }}
       actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
+
+  # Beside the pipeline and never a required check: a drawing that fails must not hold a merge.
+  actions-flow-diff:
+    if: ${{ github.event.pull_request.draft != true }}
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: Kings-Platform/KingsActions/.github/workflows/actions-flow-diff.yml@v2
 ```
 
 `.github/workflows/recheck.yml`

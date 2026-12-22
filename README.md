@@ -76,7 +76,9 @@ Um PR pronto para review roda um workflow só, o `pr`, com estes jobs (em draft 
 | `Docs` | Links relativos e âncoras de título (lychee, offline) e markdownlint |
 | `Eval` | Uma IA responde os casos de `evals/` lendo só este repo; informativo, não roda em rascunho |
 | `Evidence` | Dispensada pela label `no-evidence` |
-| `Result` | Verde só se todos passaram; é o único check obrigatório |
+| `Result` | Verde só se os jobs acima passaram; é o único check obrigatório |
+| `Self-update` | Depois do `Result`, mergeia sozinho um [PR só de CI](workflow/novo-repositorio.md#4-self-update-pr-só-de-ci-entra-sozinho); não é obrigatório |
+| `actions-flow-diff` | Comenta no PR o desenho dos workflows que ele muda; não é obrigatório |
 
 ## Como contribuir
 
