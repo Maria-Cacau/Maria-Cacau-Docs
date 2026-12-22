@@ -152,3 +152,31 @@ usar o bypass `pull_request` da `main`. O `--admin` é só desse job.
 
 PR de sync (`main` → `develop`) entra com **merge commit**, nunca squash ([`git.md`](git.md#sync-entre-branches)).
 Label que falta no repositório novo é criada por quem configura o repositório, não pela IA.
+
+## 7. Segurança
+
+| Proteção | Onde ligar | O que faz |
+| --- | --- | --- |
+| Secret scanning e push protection | Configurações do repositório | Acha chaves de formato conhecido e recusa o push que traz uma |
+| Alertas do Dependabot | Configurações do repositório | Avisa quando uma dependência já usada tem falha conhecida |
+| GitLeaks | Nada a fazer: é o passo `Secret scan` do `Verify` | Procura senha e chave, inclusive sem formato conhecido, em cada commit do PR. O que fazer quando falha está no [README do Maria-Cacau-Actions](https://github.com/Maria-Cacau/Maria-Cacau-Actions#secret-scan-vermelho) |
+| CodeQL | Configuração automática (*default setup*) | Procura falhas no código. Ligado no `Maria-Cacau-App` e no `MC-Backend` |
+
+### CodeQL sem a pasta de testes
+
+Servidor falso e dado de exemplo de teste dão alarme falso, então o CodeQL não lê `tests/`. Cada repositório guarda
+a própria lista, na ordem abaixo:
+
+1. Ter `.github/codeql-config.yml` na `main` (o `MC-Module-Template` já traz) e, quando existir, na `develop`:
+
+   ```yaml
+   name: CodeQL
+
+   paths-ignore:
+     - "tests/**"
+   ```
+
+2. Dar à propriedade `github-codeql-config-file` do repositório o valor `./.github/codeql-config.yml`.
+3. Ligar a configuração automática do CodeQL.
+
+**O arquivo vem antes da propriedade:** com ela ligada, a análise de uma branch sem o arquivo falha.
