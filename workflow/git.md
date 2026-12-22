@@ -48,7 +48,7 @@ badge usa o DSDot` (App, com área), `[KTK-208][MINOR] Docs - Workflow: fluxo de
 
 ## Idioma do PR
 
-Título e corpo seguem o repositório: o idioma que o `CLAUDE.md` dele indica, ou, sem indicação, o da
+Título e corpo seguem o repositório: o idioma que o `AGENTS.md` dele indica, ou, sem indicação, o da
 maioria dos últimos PRs mergeados. Hoje: Maria-Cacau-App, Maria-Cacau-Actions e este Docs em português;
 Maria-Cacau-AI em inglês.
 
