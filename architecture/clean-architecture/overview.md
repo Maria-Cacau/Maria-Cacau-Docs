@@ -10,13 +10,14 @@
 
 App desktop PyQt6 + Python para a loja Maria Cacau. Lê dados de uma planilha Google Sheets e
 exibe resumos operacionais (produtos por período, entregas do dia) e envia a conversão de um pedido
-para a Meta. O acesso à planilha passa por um backend local que roda in-process — ver
+para a Meta. O acesso à planilha passa pelo pacote do backend, que roda no processo do app — ver
 [`backend/overview.md`](../../backend/overview.md) e
 [`0011`](../../decisions/0011-backend-local.md).
 
-**Tech stack:** Python 3.13 · PyQt6 · pandas · gspread + google-auth (Google Sheets) · Nuitka
+**Tech stack:** Python 3.13 · PyQt6 · Nuitka
 (empacotamento, gera o instalador do Windows) · direnv + venv (ambiente). Os componentes visuais vêm do pacote
-`mc_designsystem` (repositório `MC-DesignSystem`), não de uma pasta do app.
+`mc_designsystem` (repositório `MC-DesignSystem`), e o acesso a dados vem do `maria_cacau_backend` (repositório
+`MC-Backend`).
 
 **Telas do app:** uma sidebar leva a Produtos (`summary`), Entregas (`delivery`), Meta (`meta_conversion`, envio
 da conversão de um pedido) e Configurações (`settings`: planilhas, certificado e ajuda). A atualização do app
@@ -32,15 +33,15 @@ Infraestrutura transversal (EventBus, storage, status bar, observability, thread
 ```mermaid
 flowchart TB
     App["Aplicação (features/ + UI)<br/>conhece só HTTPRequest/HTTPResponse"]
-    Backend["Backend (backend/)<br/>Flask test_client() in-process"]
+    Backend["Backend (pacote maria_cacau_backend)<br/>Flask test_client() in-process"]
     DataSource["DataSource (data_source/)<br/>Google Sheets via gspread"]
 
     App -- "LocalClient" --> Backend
     Backend -- "DataSourceProtocol" --> DataSource
 ```
 
-- **Aplicação** (`features/`) não importa nada de `backend/`; só a composição do app instancia o `BackendServer`
-- **Backend** não importa nada de `features/`
+- **Aplicação** (`features/`) não importa nada do pacote; só a composição do app instancia o `BackendServer`
+- **Backend** não conhece o app
 - **DataSource** não conhece Flask, não conhece features
 
 Essa separação mantém a aplicação conhecendo só `HTTPRequest`/`HTTPResponse`, sem saber que o backend roda in-process.
@@ -130,12 +131,12 @@ imports: [`code/conventions.md`](../../code/conventions.md).
 | Módulo | Pode importar de |
 | --- | --- |
 | `mc_designsystem` (pacote externo) | Não conhece o app |
+| `maria_cacau_backend` (pacote externo) | Não conhece o app; recebe dele o ambiente, o observador de logs e as credenciais |
 | `assets/` | Nada do app |
-| `core/` | `mc_designsystem`, `assets/` e, só no ramo do ambiente de teste, `testing/` |
+| `core/` | `mc_designsystem`, `assets/`, `maria_cacau_backend` (só o `LocalClient`, em `core/network/`) e, só no ramo do ambiente de teste, `testing/` |
 | `shared/` | `core/`, `mc_designsystem`, `assets/` |
 | `features/` | `core/`, `shared/`, `mc_designsystem`, `assets/` |
-| `backend/` | de fora de `backend/`, só `core.network` (contrato `HTTPRequest`/`HTTPResponse`), `core.storage` (`CacheStorage`, `SecurityStorage`, `StorageKey`: credenciais e cache), `core.observability` (logs) e `core.environment` (escolhe o ambiente); no ramo do ambiente de teste, também `testing/` |
-| `testing/` | `core.environment`, `core.storage` e `backend/` (`data_source`, `utils`), para imitar o que substitui |
+| `testing/` | `core.environment`, `core.storage` e os dados fictícios de `maria_cacau_backend.testing` |
 | `app/` | Tudo: é a composição (instancia o `BackendServer`, abre a janela) |
 
 Esta é a única tabela de dependências do projeto; os outros documentos linkam para cá.
@@ -148,4 +149,4 @@ Esta é a única tabela de dependências do projeto; os outros documentos linkam
   DTOs, ErrorModel, imports internos, nomeação de arquivo
 - [`app-infrastructure.md`](app-infrastructure.md) — EventBus, storage, status bar, observability, threading, fonte única
   de verdade
-- [`backend/overview.md`](../../backend/overview.md) — referência técnica do módulo backend
+- [`backend/overview.md`](../../backend/overview.md) — o padrão do backend

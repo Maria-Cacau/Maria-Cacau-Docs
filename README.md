@@ -29,8 +29,10 @@ mudança é uma decisão nova, com argumento novo.
 
 | Documento | O que fecha |
 | --- | --- |
-| [`overview.md`](backend/overview.md) | Estrutura do módulo `backend/`: rotas, padrões, data source. **Começar por aqui** |
-| [`local-integration.md`](backend/local-integration.md) | Como o backend in-process conversa com a camada de network, via `LocalClient` |
+| [`overview.md`](backend/overview.md) | O padrão do back: camadas, estrutura de uma feature, erros, serviço externo e testes. **Começar por aqui** |
+| [`features.md`](backend/features.md) | O que cada feature do back tem de diferente do padrão |
+| [`data-source.md`](backend/data-source.md) | Leitura, escrita e cota da planilha |
+| [`local-integration.md`](backend/local-integration.md) | Como o app usa o pacote do back: montagem, credenciais e troca de versão |
 | [`routes-decision.md`](backend/routes-decision.md) | Por que o roteamento é Flask com `test_client()` |
 
 ### Código
