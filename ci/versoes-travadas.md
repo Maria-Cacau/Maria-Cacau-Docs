@@ -21,3 +21,6 @@ Pacote que não está no lock, ou que o lock busca do git, instala sem limite.
 | --- | --- |
 | Passo `python-lock` vermelho | A mensagem diz a causa. A mais comum: o `pyproject.toml` mudou e o lock não. Rodar `uv lock` e commitar o `uv.lock` |
 | `ResolutionImpossible` ao instalar uma ferramenta | O lock tem outra versão de uma ferramenta que a CI fixa (o `build`, por exemplo). Deixar as duas iguais |
+
+O pacote publicado não usa o lock: quem instala segue o `pyproject.toml`. Para atualizar todas as versões, rode
+`uv lock --upgrade`.

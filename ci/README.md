@@ -52,7 +52,7 @@ chama concede.
 | --- | --- | --- | --- | --- | --- |
 | `pr.yml` | PR pronto para review | `module-pipeline` | `assets-pipeline` | `docs-pipeline` | `app-pipeline` |
 | `recheck.yml` | Edição do PR (no app, label também) | sim | sim | sim | sim |
-| `pre-merge.yml` | Evidência que muda no Notion | sim | sim | sim | sim |
+| `pre-merge.yml` | Evidência que muda no Notion | só no `MC-DesignSystem` | sim | sim | sim |
 | `release.yml` | Push na `main` | `module-release` | `assets-release` | — | — |
 | `dev-release.yml` | Manual | `module-dev-release` | — | — | — |
 | `code-standardize.yml` | Push em `epic/**` (no app, também `develop`); no módulo, PR para a `main` | sim | — | — | sim |

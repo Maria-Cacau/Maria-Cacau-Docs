@@ -1,7 +1,7 @@
 # Módulo de assets
 
 O `MC-Assets` guarda imagens e fontes em `resources/` e expõe os enums `MCImage` e `MCFont`. As regras de nome estão no
-[README dele](https://github.com/Maria-Cacau/MC-Assets#how-cases-are-named); aqui, o que a CI espera e como ele é
+[`AGENTS.md` dele](https://github.com/Maria-Cacau/MC-Assets/blob/main/AGENTS.md); aqui, o que a CI espera e como ele é
 publicado.
 
 ## Gerador
