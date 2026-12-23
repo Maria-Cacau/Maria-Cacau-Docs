@@ -54,6 +54,13 @@ Convenções aplicadas em qualquer camada ou módulo, não específicas de uma a
 | [`backend-endpoint.md`](workflow/backend-endpoint.md) | Como um endpoint de back sai do card: arquitetura e payload aprovados antes do código |
 | [`evidence.md`](workflow/evidence.md) | Evidência (EVD) de PR de código, e o formato do antes e depois |
 
+### CI
+
+| Documento | O que fecha |
+| --- | --- |
+| [`ci/README.md`](ci/README.md) | Índice da CI: pipelines de PR, releases, snapshots, regressão, bot e manutenção |
+| [`checks-vermelhos.md`](ci/checks-vermelhos.md) | O que deixa cada check vermelho e como resolver |
+
 ### Decisões
 
 [`decisions/README.md`](decisions/README.md) indexa os ADRs genéricos.
