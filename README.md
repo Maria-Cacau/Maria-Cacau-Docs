@@ -1,87 +1,71 @@
 # Maria Cacau — Docs
 
-Fonte única de arquitetura, padrões de código, decisões e fluxo de trabalho dos repositórios da Maria Cacau, e da
-documentação dos módulos do app. Os outros repositórios e as skills do
-[`Maria-Cacau-AI`](https://github.com/Maria-Cacau/Maria-Cacau-AI) apontam para cá.
+Fonte única das regras da Maria Cacau: arquitetura, padrões de código, decisões e fluxo de trabalho. Os outros
+repositórios só apontam para cá.
 
-## Índice
+Comece pelo padrão do que você vai mexer: o [app](architecture/clean-architecture/overview.md) ou o
+[back](backend/overview.md).
 
-Comece por [Arquitetura](#arquitetura) para a estrutura do sistema e por [Código](#código) para a escrita. Decisão
-fechada não se reabre sem motivo claro —
-mudança é uma decisão nova, com argumento novo.
+<!-- markdownlint-disable MD013 MD033 -->
 
-### Arquitetura
+<details>
+<summary>Índice</summary>
 
-#### Clean Architecture
+- [Arquitetura do app](#arquitetura-do-app)
+- [Backend](#backend)
+- [Código](#código)
+- [Fluxo de trabalho, CI e decisões](#fluxo-de-trabalho-ci-e-decisões)
 
-| Documento | O que fecha |
+</details>
+
+## Arquitetura do app
+
+| Página | O que responde |
 | --- | --- |
-| [`overview.md`](architecture/clean-architecture/overview.md) | Camadas, pastas e regras de dependência do app (PyQt6 + Python), com a tabela única de dependências. **Começar por aqui** |
-| [`app-infrastructure.md`](architecture/clean-architecture/app-infrastructure.md) | Infraestrutura da aplicação: storage, bus de eventos, status bar, observabilidade |
+| [Visão geral](architecture/clean-architecture/overview.md) | Camadas, pastas e quem pode depender de quem |
+| [Infraestrutura](architecture/clean-architecture/app-infrastructure.md) | Storage, bus de eventos, status bar e observabilidade |
+| [Networking](architecture/networking/overview.md) | O módulo `core/network/` |
 
-#### Networking
+## Backend
 
-| Documento | O que fecha |
+| Página | O que responde |
 | --- | --- |
-| [`overview.md`](architecture/networking/overview.md) | O módulo `core/network/` |
+| [Visão geral](backend/overview.md) | Camadas, estrutura de uma feature, erros, serviço externo e testes |
+| [Features](backend/features.md) | O que cada feature tem de diferente do padrão |
+| [Planilha](backend/data-source.md) | Leitura, escrita e cota |
+| [Integração com o app](backend/local-integration.md) | Montagem, credenciais e troca de versão |
+| [Roteamento](backend/routes-decision.md) | Por que é Flask com `test_client()` |
 
-### Backend
+## Código
 
-| Documento | O que fecha |
+Vale para qualquer camada ou módulo Python.
+
+| Página | O que responde |
 | --- | --- |
-| [`overview.md`](backend/overview.md) | O padrão do back: camadas, estrutura de uma feature, erros, serviço externo e testes. **Começar por aqui** |
-| [`features.md`](backend/features.md) | O que cada feature do back tem de diferente do padrão |
-| [`data-source.md`](backend/data-source.md) | Leitura, escrita e cota da planilha |
-| [`local-integration.md`](backend/local-integration.md) | Como o app usa o pacote do back: montagem, credenciais e troca de versão |
-| [`routes-decision.md`](backend/routes-decision.md) | Por que o roteamento é Flask com `test_client()` |
+| [Convenções](code/conventions.md) | Contratos, DTOs, textos de tela, signals, imports internos e arquivo com `_` |
+| [Idioma e nomes](code/language.md) | Identificadores, docstrings, comentários, enums e prefixo `DS` |
+| [Testes](code/testing.md) | pytest, estrutura, dublês e Given/When/Then |
 
-### Código
+## Fluxo de trabalho, CI e decisões
 
-Convenções aplicadas em qualquer camada ou módulo, não específicas de uma arquitetura.
-
-| Documento | O que fecha |
+| Página | O que responde |
 | --- | --- |
-| [`conventions.md`](code/conventions.md) | Contratos de camada, DTOs, strings de UI, signals, **imports internos** e **nomeação de arquivo com `_`** |
-| [`language.md`](code/language.md) | Idioma de identificadores e docstrings, comentários, enum em vez de string, prefixo `DS` |
-| [`testing.md`](code/testing.md) | Padrão de testes unitários: pytest + pytest-qt, estrutura, dublês, Given/When/Then |
+| [Fluxo de trabalho](workflow/README.md) | Git, PR, evidência, épico, planejamento e repositório novo |
+| [Como mudar este repositório](workflow/documentacao.md) | Onde cada regra mora, como escrever e como abrir o PR |
+| [CI](ci/README.md) | O que cada job faz, checks vermelhos, releases e manutenção |
+| [Decisões](decisions/README.md) | O que já foi decidido e por quê |
 
-### Workflow
+## Autor
 
-| Documento | O que fecha |
-| --- | --- |
-| [`workflow/README.md`](workflow/README.md) | Onde vive cada regra de git flow, PR e labels |
-| [`epic.md`](workflow/epic.md) | Como descrever um épico no Notion e o PR dele |
-| [`backend-endpoint.md`](workflow/backend-endpoint.md) | Como um endpoint de back sai do card: arquitetura e payload aprovados antes do código |
-| [`evidence.md`](workflow/evidence.md) | Evidência (EVD) de PR de código, e o formato do antes e depois |
-
-### Decisões
-
-[`decisions/README.md`](decisions/README.md) indexa os ADRs genéricos.
-
-## Regras
-
-- **Cada regra tem um documento dono só, aqui** — nos outros lugares vira link, nunca cópia
-- Só Markdown, escrito no presente: sem histórico, sem datas, sem nomes de pessoas
-- **Futuro, backlog e andamento ficam nos cards do Notion, não aqui**
-- Documentação de outros módulos fica no próprio módulo (ex.: a Wiki do
-  [`MC-DesignSystem`](https://github.com/Maria-Cacau/MC-DesignSystem/wiki))
-
-## Validação
-
-Um PR pronto para review roda um workflow só, o `pr`, com estes jobs (em draft nada roda):
-
-| Job | O que confere |
-| --- | --- |
-| `Verify` | Título do PR com o tipo de release (e o card, quando houver) e auditoria dos workflows |
-| `Docs` | Links relativos e âncoras de título (lychee, offline) e markdownlint |
-| `Eval` | Uma IA responde os casos de `evals/` lendo só este repo; informativo, não roda em rascunho |
-| `Evidence` | Dispensada pela label `no-evidence` |
-| `Result` | Verde só se os jobs acima passaram; é o único check obrigatório |
-| `Self-update` | Depois do `Result`, mergeia sozinho um [PR só de CI](workflow/novo-repositorio.md#4-self-update-pr-só-de-ci-entra-sozinho); não é obrigatório |
-| `actions-flow-diff` | Comenta no PR o desenho dos workflows que ele muda; não é obrigatório |
-
-## Como contribuir
-
-Segue o [padrão da organização](https://github.com/Maria-Cacau/.github/blob/main/.github/CONTRIBUTING.md):
-branch `docs/<nome>` a partir da `main`, PR com o título `[KTK-<n>][NONE] Docs - <texto>` e as labels
-`documentation` e `no-evidence`.
+<table>
+    <tr>
+        <td align="center">
+            <a href="https://github.com/Gui25Reis">
+                <img src="https://avatars1.githubusercontent.com/u/48360732" width="100px;" alt="Foto do Gui Reis no GitHub"/><br>
+                <sub>
+                    <b>Gui Reis</b>
+                </sub>
+            </a>
+        </td>
+    </tr>
+</table>
