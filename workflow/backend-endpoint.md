@@ -12,7 +12,7 @@ O card leva três to-dos, marcados quando cada etapa fecha. Um card só cobre as
 | --- | --- | --- |
 | Arquitetura | Nome da rota, feature que é dona dela, provedor externo e o fluxograma | Dono do projeto |
 | Payload | Requisição, resposta de sucesso e tabela de erros | Dono do projeto |
-| Código | Entrega e testes unitários na `main` do MC-Backend | Review dos PRs |
+| Código | Entrega e testes unitários na `main` do MC-Backend, pelo épico | Review dos PRs |
 
 Nenhum código é escrito antes de Arquitetura e Payload aprovados. O fluxograma e o payload aprovados ficam no card.
 
@@ -36,10 +36,12 @@ Nenhum código é escrito antes de Arquitetura e Payload aprovados. O fluxograma
 
 ## Código
 
-- **Branch:** `feature/<nome>`, a partir da `main` do MC-Backend, que não tem `develop`. Vários PRs da mesma feature
-  vão para uma `epic/<feature>`.
+- **Branch:** o MC-Backend não tem `develop`. Entrega com mais de um PR sempre nasce numa `epic/<feature>`, criada da
+  `main`: a entrega e os testes entram nela, e um PR do épico leva o conjunto para a `main`. Mudança de um PR só, como
+  uma correção, sai da `main` e volta para ela.
+- **Grafo (`graphify-out`):** não aparece nos PRs para o épico. Sobe atualizado uma vez, no PR do épico.
 - **Estrutura:** a do [padrão do back](../backend/overview.md#uma-feature), com a rota descrita no `openapi.yaml`.
-- **PRs:** a entrega e os testes em [PRs empilhados](git.md#prs-empilhados). O PR de testes espera a aprovação dos
+- **PRs:** a entrega e os testes em [PRs empilhados](git.md#prs-empilhados), com o épico como base. O PR de testes espera a aprovação dos
   dois, porque faz parte da entrega.
 - **Cenários:** os de um endpoint são testes unitários, com um dublê do serviço em `testing/`, dentro do pacote. Não
   vão para a base de cenários de teste, que descreve o uso do app.

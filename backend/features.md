@@ -29,6 +29,17 @@ diferente.
 O `OrderMapper` soma aos produtos os itens da coluna "Outro Espec.", no formato `<quantidade> <nome>`, separados por
 `//`. Item fora do formato é ignorado.
 
+### `creation` — cadastro de pedido
+
+- **O corpo descreve o pedido, não a planilha.** Não há limite de produtos nem formato de coluna no contrato: o encaixe
+  é do data source ([como](data-source.md#cadastro--reserva-e-gravação)).
+- **Reserva antes da gravação:** o número entra na planilha primeiro e o resto do pedido depois, na mesma linha.
+- **O número nunca é apagado.** Se a gravação falhar duas vezes, a resposta é `NP02` com o número, e o pedido fica
+  pendente. `POST /orders/{number}/retry` termina o pedido na mesma linha, sem corpo. Quem chama de novo é o app.
+- **Pendente:** um JSON por pedido em `~/.mariacacau/backend/pending-orders`, ou no `storage_dir` do `BackendServer`. É
+  escrito antes da gravação e apagado depois dela. Tem dado de cliente, por isso só o dono do arquivo lê.
+- **Modalidades sem envio** (`FABRICA`, `ENTREGA` e `CASA`): endereço e telefone são opcionais.
+
 ### `conversion` — envio para a Meta
 
 - **Serviço:** Conversions API da Meta. O número do pedido basta: o back busca, valida, envia e grava o resultado.

@@ -23,6 +23,9 @@ Vive em `data_source/_google_sheets.py`. Singleton exposto como `data_source: Fi
 | `fetch_orders_by_date(date)` | Delega para `_vm.fetch({date})` + aplica `SheetNormalizer.normalize()` |
 | `fetch_orders_by_period(start, end)` | Delega para `_vm.fetch(date_range)` + aplica `SheetNormalizer.normalize()` |
 | `fetch_order_by_number(number)` | Busca exata por chave (número do pedido). Devolve `dict \| None`; `None` se não encontrado |
+| `reserve_order(order) -> str` | Grava o próximo número na primeira linha vazia e devolve o número |
+| `reserve_replacement(number, order) -> str` | O mesmo para uma reposição, com o próximo sufixo do pedido original |
+| `write_order(number, order)` | Grava o pedido na linha já reservada, valores e fórmulas numa chamada só |
 | `update_order(number, fields)` | Atualiza campos de um pedido existente. Valida `fields` contra `WRITABLE_COLS` antes de tocar na planilha |
 
 ---
@@ -77,6 +80,24 @@ conhecida. Título que não bate (coluna inserida ou movida com o app aberto) re
 descarta as linhas conhecidas; linha que não bate é localizada de novo. Sem a conferência da coluna, o
 envio gravaria `Enviado` e a data sobre outra coluna. O `_load_schema` preenche os índices antes de marcar
 o cabeçalho como carregado — o prewarm roda fora do lock.
+
+---
+
+## Cadastro — reserva e gravação
+
+O encaixe do pedido nas colunas fica em `data_source/_order_row.py`.
+
+- **Número novo:** o do último pedido `,0`, mais 1. Reposição (`,1`, `,2`) não conta: ela fica no fim da aba com o
+  número de um pedido antigo, e seguir dela repetiria um número.
+- **Reservas ao mesmo tempo:** a reserva leva um marcador (`developerMetadata`) com id tirado do número. O Google recusa
+  o segundo marcador igual, e quem perdeu lê a coluna de novo. O marcador sai na gravação do pedido.
+- **Linha de outro pedido:** se a linha do número já tem outro comprador, ou foi apagada, nada é gravado.
+- **Produtos:** os 7 primeiros vão para as colunas de produto; os demais, para "Outro Espec.".
+- **Limites da planilha**, recusados antes da reserva: mais de 6 parcelas (`DS23`) e reposição depois do `,8` (`DS24`).
+
+---
+
+## Cota
 
 **Custo de cota — cache da aba e das linhas**. A cota do Sheets conta
 **chamadas**, não volume — então o que importa é quantas requisições cada ação faz:
