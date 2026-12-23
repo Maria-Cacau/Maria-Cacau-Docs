@@ -10,4 +10,5 @@ Como o trabalho entra nos repositórios da Maria Cacau. Cada regra tem um único
 | Endpoint de back: desenho aprovado antes do código | [`backend-endpoint.md`](backend-endpoint.md) |
 | Evidência de PR, antes e depois | [`evidence.md`](evidence.md) |
 | Checklist de todo repositório novo: configurações, rulesets, workflows, bots, labels | [`novo-repositorio.md`](novo-repositorio.md) |
+| Escrever e mudar este repositório de docs | [`documentacao.md`](documentacao.md) |
 | Decisão sobre branches de épica | [`0010`](../decisions/0010-fluxo-de-branches.md) |
