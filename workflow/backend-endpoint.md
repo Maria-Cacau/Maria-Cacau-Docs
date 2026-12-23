@@ -41,8 +41,8 @@ Nenhum código é escrito antes de Arquitetura e Payload aprovados. O fluxograma
   uma correção, sai da `main` e volta para ela.
 - **Grafo (`graphify-out`):** não aparece nos PRs para o épico. Sobe atualizado uma vez, no PR do épico.
 - **Estrutura:** a do [padrão do back](../backend/overview.md#uma-feature), com a rota descrita no `openapi.yaml`.
-- **PRs:** a entrega e os testes em [PRs empilhados](git.md#prs-empilhados), com o épico como base. O PR de testes espera a aprovação dos
-  dois, porque faz parte da entrega.
+- **PRs:** a entrega e os testes em [PRs empilhados](git.md#prs-empilhados), com o épico como base. O PR
+  de testes espera a aprovação dos dois, porque faz parte da entrega.
 - **Cenários:** os de um endpoint são testes unitários, com um dublê do serviço em `testing/`, dentro do pacote. Não
   vão para a base de cenários de teste, que descreve o uso do app.
 - **Evidência:** a rota chamada pelo `BackendServer`, com o sucesso e cada erro.
