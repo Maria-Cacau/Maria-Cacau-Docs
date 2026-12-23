@@ -45,6 +45,8 @@ desenho dos workflows que ele muda e nunca segura o merge. Draft não roda pipel
 ([`git.md`](git.md#prs-empilhados)). O exemplo vem do `MC-Assets`; o `uses` do `pr.yml` muda por repositório
 (`assets-pipeline.yml` ali).
 
+Os outros workflows, conforme o tipo do repositório (evidência, release, wiki, sync), estão em [`ci/`](../ci/README.md).
+
 `.github/workflows/pr.yml`
 
 ```yaml
@@ -160,7 +162,7 @@ Label que falta no repositório novo é criada por quem configura o repositório
 | --- | --- | --- |
 | Secret scanning e push protection | Configurações do repositório | Acha chaves de formato conhecido e recusa o push que traz uma |
 | Alertas do Dependabot | Configurações do repositório | Avisa quando uma dependência já usada tem falha conhecida |
-| GitLeaks | Nada a fazer: é o passo `Secret scan` do `Verify` | Procura senha e chave, inclusive sem formato conhecido, em cada commit do PR. O que fazer quando falha está no [README do Maria-Cacau-Actions](https://github.com/Maria-Cacau/Maria-Cacau-Actions#secret-scan-vermelho) |
+| GitLeaks | Nada a fazer: é o passo `Secret scan` do `Verify` | Procura senha e chave, inclusive sem formato conhecido, em cada commit do PR. O que fazer quando falha está no [`checks-vermelhos.md`](../ci/checks-vermelhos.md#secret-scan) |
 | CodeQL | Configuração automática (*default setup*) | Procura falhas no código. Ligado no `Maria-Cacau-App` e no `MC-Backend` |
 
 ### CodeQL sem a pasta de testes

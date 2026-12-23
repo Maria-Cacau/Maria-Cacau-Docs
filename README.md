@@ -14,7 +14,7 @@ Comece pelo padrão do que você vai mexer: o [app](architecture/clean-architect
 - [Arquitetura do app](#arquitetura-do-app)
 - [Backend](#backend)
 - [Código](#código)
-- [Fluxo de trabalho e decisões](#fluxo-de-trabalho-e-decisões)
+- [Fluxo de trabalho, CI e decisões](#fluxo-de-trabalho-ci-e-decisões)
 
 </details>
 
@@ -46,12 +46,13 @@ Vale para qualquer camada ou módulo Python.
 | [Idioma e nomes](code/language.md) | Identificadores, docstrings, comentários, enums e prefixo `DS` |
 | [Testes](code/testing.md) | pytest, estrutura, dublês e Given/When/Then |
 
-## Fluxo de trabalho e decisões
+## Fluxo de trabalho, CI e decisões
 
 | Página | O que responde |
 | --- | --- |
 | [Fluxo de trabalho](workflow/README.md) | Git, PR, evidência, épico, planejamento e repositório novo |
 | [Como mudar este repositório](workflow/documentacao.md) | Onde cada regra mora, como escrever e como abrir o PR |
+| [CI](ci/README.md) | O que cada job faz, checks vermelhos, releases e manutenção |
 | [Decisões](decisions/README.md) | O que já foi decidido e por quê |
 
 ## Autor
