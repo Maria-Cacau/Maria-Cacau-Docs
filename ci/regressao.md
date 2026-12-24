@@ -57,7 +57,12 @@ name: regression
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+
+concurrency:
+  group: pr-${{ github.workflow }}-${{ github.ref }}
+  # Um push novo troca a execução, o draft para e o ready recomeça
+  cancel-in-progress: true
 
 permissions: {}
 

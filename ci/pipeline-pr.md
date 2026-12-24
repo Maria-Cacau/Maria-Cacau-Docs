@@ -23,10 +23,11 @@ As permissões são a união do que os jobs pedem; cada job de dentro recebe só
 
 ## Regras de todos
 
-- **Draft não roda nada:** é o `if` do `pr.yml` que segura. Passar para pronto inicia a execução, e fazer isso de novo
-  roda outra vez
+- **Draft não roda nada:** é o `if` do `pr.yml` que segura. Passar para pronto inicia a execução, e voltar
+  para draft cancela a que está rodando
 - **Uma execução lista todos os problemas:** no `Verify` e no `Lint`, um passo que falha não impede os outros
-- **Fila:** eventos disparados juntos esperam a vez; só um commit novo cancela a execução do mesmo PR
+- **Uma execução por PR:** a mais nova cancela a anterior, venha de um commit, do draft ou do ready. É o `concurrency`
+  do `pr.yml`
 - **`Result`:** verde só se todos passaram. Job pulado conta como verde só quando não se aplica ao PR; com o `Verify`
   ou o `Lint` vermelho, ou um job cancelado, ele fica vermelho
 - **`Self-update`:** roda depois do `Result` e nunca é exigido

@@ -113,7 +113,8 @@ comuns do git, um com base no outro; a funcionalidade de stacks do GitHub não �
 - **Snapshots aceitos no A:** quando o A aceita referências alteradas (commit do bot), a branch do A é
   mergeada no B antes do merge do B; senão o check de snapshot do B fica vermelho.
 - **Draft não roda CI:** os workflows automáticos só rodam em PR pronto para review. Passar de draft para ready
-  inicia a execução, e fazer isso de novo é o jeito de rodar o pipeline outra vez.
+  inicia a execução. Voltar para draft cancela o que está rodando, então draft e ready de novo é o jeito de parar o
+  pipeline e recomeçar do zero.
 - **PR só de testes sobre outro PR de testes:** `test/<nome>` pode ter como base qualquer branch de
   trabalho. A ordem de merge é a da pilha, de baixo para cima.
 - Mudança pequena continua num PR só.
