@@ -39,7 +39,7 @@ As permissões são a união do que os jobs pedem; cada job de dentro recebe só
 
 | Passo | O que confere |
 | --- | --- |
-| `PR title` | Tipo de release no título, com `pr-title: true` ([formato](../workflow/git.md#título-do-pr)). No módulo e no assets, só em PR para a branch padrão |
+| `PR title` | Tipo de release no título, com `pr-title: true` ([formato](../workflow/git.md#título-do-pr)). Só em PR para a `main`, a única branch que gera versão |
 | `Workflow audit` | Segurança dos workflows (zizmor), falha em severidade `high` |
 | `Secret scan` | Senha e chave em cada commit do PR. Nenhum input desliga |
 | `Dependency review` | Dependência que o PR adiciona ou altera com falha conhecida |
