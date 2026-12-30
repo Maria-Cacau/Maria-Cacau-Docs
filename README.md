@@ -42,10 +42,11 @@ Vale para qualquer camada ou módulo Python.
 
 | Página | O que responde |
 | --- | --- |
-| [Convenções](code/conventions.md) | Contratos, DTOs, textos de tela, signals, imports internos, métodos curtos e arquivo com `_` |
+| [Convenções](code/conventions.md) | Contratos, DTOs, textos de tela, signals, imports internos, métodos curtos, API que cresce e arquivo com `_` |
 | [Idioma e nomes](code/language.md) | Identificadores, docstrings, comentários, enums e prefixo `DS` |
+| [PyQt](code/pyqt.md) | Tamanho, pintura, teclado, foco e lista de busca |
 | [Testes](code/testing.md) | pytest, estrutura, dublês e Given/When/Then |
-| [Conferência antes do PR](code/checklist.md) | O que costuma passar batido: estrutura, armadilhas do Qt, testes e subida |
+| [Conferência antes do PR](code/checklist.md) | O que costuma passar batido: estrutura, testes e subida |
 
 ## Fluxo de trabalho, CI e decisões
 

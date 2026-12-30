@@ -17,6 +17,7 @@
 | Nomeação de arquivos | `_prefixo.py` para módulo interno fora de `_internal/`; sem `_` só no que é importado direto por fora |
 | Pasta `_internal/` | Nos módulos (ex.: `MC-DesignSystem`), todo arquivo ou função auxiliar de um componente vai para `_internal/`, mesmo que seja um só; no app, quando fizer sentido (ver [Pasta `_internal/`](#pasta-_internal)) |
 | Métodos curtos | Um assunto por método; montagem em `_build_<parte>()`, pintura em `_paint_<parte>()` (ver [Métodos curtos](#métodos-curtos)) |
+| API pública | Nome pelo que a coisa é; o que pode ser mais de um já nasce lista com `key` (ver [API que cresce](#api-que-cresce)) |
 | Docstrings e comentários | Ver [`language.md`](language.md) |
 | Idioma | Ver [`language.md`](language.md) |
 
@@ -252,6 +253,52 @@ self._build_layout()
 ```
 
 Não quebrar só pelo tamanho: um método longo que faz uma coisa só, como preencher uma tabela de valores, fica inteiro.
+
+---
+
+## API que cresce
+
+**O nome diz o que a coisa é, não o caso que a pediu, e o que pode ser mais de um já nasce lista.** Passar de um para
+vários depois de lançado quebra quem usa.
+
+```python
+# evitar: preso a um caso e a um botão só
+field.set_empty_action(lambda text: f"Adicionar {text}")
+field.empty_action_triggered.connect(on_add)
+
+# correto: quantos forem, cada um com a sua key
+field.set_ctas([DSSelectCTA("add", lambda text: f"Adicionar {text}")])
+field.cta_triggered.connect(on_cta)  # recebe a key e o texto digitado
+```
+
+Trocar a lista inteira já adiciona e remove: não precisa de `add_` e `remove_`. Um comportamento novo entra como campo
+opcional do item, com um padrão que mantém o que existe.
+
+---
+
+## Validar antes de alterar
+
+**Tudo o que pode falhar roda antes da primeira mudança de estado:** validação e callback de quem usa. Assim, um erro não
+deixa o objeto pela metade.
+
+```python
+def set_ctas(self, ctas: Sequence[DSSelectCTA]) -> None:
+    if len({cta.key for cta in ctas}) != len(ctas):
+        raise ValueError("Duplicate CTA keys")
+    self._ctas = tuple(ctas)
+```
+
+---
+
+## Trecho de texto sem diferenciar maiúsculas
+
+**`lower()` pode mudar o tamanho do texto** (`İ`), e a posição achada nele não serve no original. Procure direto no
+original:
+
+```python
+found = re.search(re.escape(term), name, re.IGNORECASE)
+start, end = found.span() if found else (0, 0)
+```
 
 ---
 
