@@ -16,6 +16,7 @@
 | Imports internos | Relativo (`.`/`..`) dentro do mesmo pacote; absoluto só entre pacotes de topo distintos (ex.: `core/x` × `features/y`) |
 | Nomeação de arquivos | `_prefixo.py` para módulo interno fora de `_internal/`; sem `_` só no que é importado direto por fora |
 | Pasta `_internal/` | Nos módulos (ex.: `MC-DesignSystem`), todo arquivo ou função auxiliar de um componente vai para `_internal/`, mesmo que seja um só; no app, quando fizer sentido (ver [Pasta `_internal/`](#pasta-_internal)) |
+| Métodos curtos | Um assunto por método; montagem em `_build_<parte>()`, pintura em `_paint_<parte>()` (ver [Métodos curtos](#métodos-curtos)) |
 | Docstrings e comentários | Ver [`language.md`](language.md) |
 | Idioma | Ver [`language.md`](language.md) |
 
@@ -226,6 +227,31 @@ __all__ = ['StorageHandler', 'SecurityStorage', 'CacheStorage', 'StorageLocation
 # FileStorage e KeychainStorage não entram — instanciar um deles direto pula o resolver,
 # o índice e o fallback que a fachada garante.
 ```
+
+---
+
+## Métodos curtos
+
+**Um método cuida de um assunto.** Quem lê o `__init__` ou o `paintEvent` vê as etapas pelo nome e só abre a que
+interessa. Acima de umas 35 linhas, confira se há mais de um assunto ali.
+
+- **Montagem de tela:** cada parte vai para `_build_<parte>()`, que devolve o widget ou monta o layout.
+- **Pintura:** cada parte desenhada vai para `_paint_<parte>()`.
+- **Cálculo no meio da pintura** (achar um trecho, cortar um texto) vira método próprio, que devolve o valor.
+
+```python
+# evitar: o __init__ configura cada widget linha a linha
+self._links_label = QLabel()
+self._links_label.setWordWrap(True)
+self._links_label.linkActivated.connect(self._on_link_activated)
+...
+
+# correto: o __init__ diz o que existe, e o método diz como
+self._links_label = self._build_links_label()
+self._build_layout()
+```
+
+Não quebrar só pelo tamanho: um método longo que faz uma coisa só, como preencher uma tabela de valores, fica inteiro.
 
 ---
 
